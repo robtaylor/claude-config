@@ -265,19 +265,90 @@ if [[ "$COMMENTS_STRIPPED" == false && "$has_env_prefix" == false && "$has_proje
   fi
 fi
 
-# ── Split into stages and check each ─────────────────────────────────
+# ── Quote-aware split into stages ─────────────────────────────────────
+# Splits on |, ||, &&, ; — but only outside single/double quotes,
+# backticks, and parentheses (subshells/$()).
+
+STAGE_SEP=$'\x1E'  # ASCII Record Separator
+split_output=$(printf '%s\n' "$COMMAND" | awk -v sep="$STAGE_SEP" -v sq="'" '
+{ buf = buf (NR > 1 ? "\n" : "") $0 }
+END {
+  in_sq = 0; in_dq = 0; paren = 0; bt = 0; stage = ""
+  n = length(buf)
+  for (i = 1; i <= n; i++) {
+    c = substr(buf, i, 1)
+    nc = (i < n) ? substr(buf, i+1, 1) : ""
+    if (in_sq)    { stage = stage c; if (c == sq) in_sq = 0; continue }
+    if (in_dq)    { if (c == "\\") { stage = stage c nc; i++; continue }; stage = stage c; if (c == "\"") in_dq = 0; continue }
+    if (bt)       { stage = stage c; if (c == "`") bt = 0; continue }
+    if (c == sq)  { in_sq = 1; stage = stage c; continue }
+    if (c == "\"") { in_dq = 1; stage = stage c; continue }
+    if (c == "`") { bt = 1; stage = stage c; continue }
+    if (c == "(") { paren++; stage = stage c; continue }
+    if (c == ")" && paren > 0) { paren--; stage = stage c; continue }
+    if (paren > 0) { stage = stage c; continue }
+    if (c == "|" && nc == "|") { if (stage != "") printf "%s%s", stage, sep; stage = ""; i++; continue }
+    if (c == "|")              { if (stage != "") printf "%s%s", stage, sep; stage = ""; continue }
+    if (c == "&" && nc == "&") { if (stage != "") printf "%s%s", stage, sep; stage = ""; i++; continue }
+    if (c == ";")              { if (stage != "") printf "%s%s", stage, sep; stage = ""; continue }
+    stage = stage c
+  }
+  if (stage != "") printf "%s%s", stage, sep
+}')
 
 STAGES=()
-while IFS= read -r seg; do
+while IFS= read -r -d "$STAGE_SEP" seg; do
   [ -n "$seg" ] && STAGES+=("$seg")
-done < <(echo "$COMMAND" | sed 's/&&/\n/g; s/;/\n/g; s/|/\n/g')
+done <<< "$split_output"
 
+# ── Check each stage ─────────────────────────────────────────────────
+
+effective_cwd="$CWD"
 all_match=true
 unmatched_stage=""
+
 for stage in "${STAGES[@]}"; do
-  stage="$(echo "$stage" | sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
-  clean="$(echo "$stage" | sed 's/[0-9]*>&[0-9]*//g' | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
+  # Extract first meaningful line, strip comments/blanks
+  first_line="$(echo "$stage" | sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' | head -1 | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
+  [ -z "$first_line" ] && continue
+
+  # Strip I/O redirections for matching
+  clean="$(echo "$first_line" | sed 's/[0-9]*>&[0-9]*//g' | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
   [ -z "$clean" ] && continue
+
+  # cd commands: always allowed, update effective CWD for subsequent stages
+  if [[ "$clean" =~ ^cd[[:space:]]+(.*) || "$clean" == "cd" ]]; then
+    cd_target="${BASH_REMATCH[1]:-}"
+    cd_target="${cd_target%% *}"   # first arg only
+    cd_target="${cd_target%/}"     # strip trailing slash
+    if [[ "$cd_target" == /* ]]; then
+      effective_cwd="$cd_target"
+    elif [[ -n "$cd_target" && "$cd_target" != -* ]]; then
+      effective_cwd="$effective_cwd/$cd_target"
+    fi
+    CWD="$effective_cwd"
+    continue
+  fi
+
+  # Shell construct keywords: always safe (loop/conditional headers & terminators)
+  first_word="${clean%% *}"
+  case "$first_word" in
+    for|while|until|if|case|select) continue ;;
+    done|fi|esac) continue ;;
+  esac
+
+  # Strip shell keyword prefixes to check the actual command
+  case "$first_word" in
+    do|then|elif|else)
+      if [[ "$clean" == "$first_word" ]]; then
+        continue  # bare keyword, no command follows
+      fi
+      clean="${clean#* }"
+      clean="$(echo "$clean" | sed 's/^[[:space:]]*//')"
+      [ -z "$clean" ] && continue
+      ;;
+  esac
+
   if ! matches_allowed "$clean"; then
     all_match=false
     unmatched_stage="$clean"
@@ -295,6 +366,9 @@ if [ "$all_match" = true ]; then
   }'
   exit 0
 fi
+
+# Log unmatched stage to stderr so user can see what needs adding
+echo "pipe-stage-permissions: unmatched stage: '$unmatched_stage' — add Bash(${unmatched_stage%% *}:*) to settings.json" >&2
 
 # Write pending approval info for the PostToolUse hook to pick up
 PENDING_DIR="$HOOK_DIR/.pending"
