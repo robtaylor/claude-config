@@ -135,12 +135,17 @@ is_safe_sensitive_var() {
   local value
   value="$(get_var_value "$assignment")"
 
+  # Normalize: strip quotes from value so glob matching works against
+  # learned patterns (which are stored without quotes)
+  local var_name="${assignment%%=*}"
+  local normalized="${var_name}=${value}"
+
   # Shell variable references can't be verified
   if [[ "$value" == *'$'* ]]; then
     # Still check approved patterns — user may have explicitly approved
     for pattern in "${APPROVED_ENV_VARS[@]}"; do
       # shellcheck disable=SC2254
-      if [[ "$assignment" == $pattern ]]; then
+      if [[ "$normalized" == $pattern ]]; then
         return 0
       fi
     done
@@ -166,7 +171,7 @@ is_safe_sensitive_var() {
   # Not project-local — check local allowlist (glob matching)
   for pattern in "${APPROVED_ENV_VARS[@]}"; do
     # shellcheck disable=SC2254
-    if [[ "$assignment" == $pattern ]]; then
+    if [[ "$normalized" == $pattern ]]; then
       return 0
     fi
   done
