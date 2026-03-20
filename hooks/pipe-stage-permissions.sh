@@ -340,6 +340,7 @@ for stage in "${STAGES[@]}"; do
   case "$first_word" in
     for|while|until|if|case|select) continue ;;
     done|fi|esac) continue ;;
+    \[|\[\[) continue ;;  # test/conditional builtins — no side effects
   esac
 
   # Strip shell keyword prefixes to check the actual command
