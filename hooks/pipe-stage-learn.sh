@@ -89,13 +89,19 @@ while [[ "$stage_remainder" =~ ^([A-Za-z_][A-Za-z0-9_]*)= ]]; do
     done
   fi
 
-  # Advance past this assignment
+  # Advance past this assignment (with or without trailing content)
   if [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=\"[^\"]*\"[[:space:]]+(.*) ]]; then
     stage_remainder="${BASH_REMATCH[1]}"
+  elif [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=\"[^\"]*\"[[:space:]]*$ ]]; then
+    stage_remainder=""
   elif [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=\'[^\']*\'[[:space:]]+(.*) ]]; then
     stage_remainder="${BASH_REMATCH[1]}"
+  elif [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=\'[^\']*\'[[:space:]]*$ ]]; then
+    stage_remainder=""
   elif [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+(.*) ]]; then
     stage_remainder="${BASH_REMATCH[1]}"
+  elif [[ "$stage_remainder" =~ ^[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*$ ]]; then
+    stage_remainder=""
   else
     break
   fi
@@ -103,7 +109,9 @@ done
 
 # Check if the remaining command is an unrecognized binary (has a slash)
 binary="${stage_remainder%% *}"
-if [[ "$binary" == */* ]]; then
+# Only treat as a path if it looks like one: starts with / ./ ../ or ~
+# This filters out regex/awk fragments like gsub(/ms$/, sed s/foo/bar/, etc.
+if [[ "$binary" =~ ^(\.{0,2}/|~/) ]] && [[ "$binary" != *'$'* ]] && [[ "$binary" != *'['* ]] && [[ "$binary" != *'('* ]]; then
   # Create glob: directory/* pattern
   binary_dir="$(dirname "$binary")"
   glob_pattern="${binary_dir}/*"

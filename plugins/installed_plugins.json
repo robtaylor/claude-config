@@ -4,31 +4,11 @@
     "pr-review-toolkit@claude-code-plugins": [
       {
         "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.0",
-        "version": "1.0.0",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-code-plugins/pr-review-toolkit/1.0.1",
+        "version": "1.0.1",
         "installedAt": "2025-12-03T17:42:17.678Z",
-        "lastUpdated": "2025-12-03T17:42:17.678Z",
-        "gitCommitSha": "4928f2cdcac40e7e684f5102e3818513e70eb8a1"
-      }
-    ],
-    "code-refactoring@claude-code-workflows": [
-      {
-        "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-code-workflows/code-refactoring/ddbd034ca35c",
-        "version": "ddbd034ca35c",
-        "installedAt": "2025-12-03T17:42:17.678Z",
-        "lastUpdated": "2025-12-03T17:42:17.678Z",
-        "gitCommitSha": "ddbd034ca35c6e76af6e54891d83a646e7837b1c"
-      }
-    ],
-    "context-management@claude-code-workflows": [
-      {
-        "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-code-workflows/context-management/ddbd034ca35c",
-        "version": "ddbd034ca35c",
-        "installedAt": "2025-12-03T17:42:17.678Z",
-        "lastUpdated": "2025-12-03T17:42:17.678Z",
-        "gitCommitSha": "ddbd034ca35c6e76af6e54891d83a646e7837b1c"
+        "lastUpdated": "2026-11-04T13:12:44.340Z",
+        "gitCommitSha": "fa4eb54397ee2faccb6940512a19c017cb1337f3"
       }
     ],
     "visual-documentation-skills@mhattingpete-claude-skills": [
@@ -41,14 +21,34 @@
         "gitCommitSha": "80ac0f58a6b258e1b5d86945eae0fb474c452918"
       }
     ],
+    "apple-profiler@apple-profiler": [
+      {
+        "scope": "user",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/apple-profiler/apple-profiler/0.3.2",
+        "version": "0.3.2",
+        "installedAt": "2026-03-25T08:38:28.736Z",
+        "lastUpdated": "2026-03-25T16:16:11.337Z",
+        "gitCommitSha": "471470d72f11ae8e576ba16a4009f5accb18ac69"
+      }
+    ],
+    "skill-creator@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/skill-creator/fa4eb54397ee",
+        "version": "fa4eb54397ee",
+        "installedAt": "2026-03-21T01:00:44.580Z",
+        "lastUpdated": "2026-11-04T13:12:42.361Z",
+        "gitCommitSha": "fa4eb54397ee2faccb6940512a19c017cb1337f3"
+      }
+    ],
     "pyright-lsp@claude-plugins-official": [
       {
         "scope": "user",
         "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/pyright-lsp/1.0.0",
         "version": "1.0.0",
-        "installedAt": "2025-12-20T05:46:28.580Z",
-        "lastUpdated": "2025-12-20T05:46:28.580Z",
-        "gitCommitSha": "84d91a429248aaab5e4c47948d625e11521fcf23"
+        "installedAt": "2026-03-25T03:21:41.409Z",
+        "lastUpdated": "2026-03-25T03:21:41.409Z",
+        "gitCommitSha": "b10b583de281385442474e836644534b938b2678"
       }
     ],
     "clangd-lsp@claude-plugins-official": [
@@ -56,9 +56,9 @@
         "scope": "user",
         "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/clangd-lsp/1.0.0",
         "version": "1.0.0",
-        "installedAt": "2025-12-20T19:06:29.122Z",
-        "lastUpdated": "2025-12-20T19:06:29.122Z",
-        "gitCommitSha": "dd0f34cc65ca56bc474862091a2dbdbe73705d78"
+        "installedAt": "2026-03-24T02:22:55.209Z",
+        "lastUpdated": "2026-03-24T02:22:55.209Z",
+        "gitCommitSha": "15268f03d2f560b955584a283927ed175569678c"
       }
     ],
     "rust-analyzer-lsp@claude-plugins-official": [
@@ -66,9 +66,9 @@
         "scope": "user",
         "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/rust-analyzer-lsp/1.0.0",
         "version": "1.0.0",
-        "installedAt": "2025-12-22T09:23:17.649Z",
-        "lastUpdated": "2025-12-22T09:23:17.649Z",
-        "gitCommitSha": "dd0f34cc65ca56bc474862091a2dbdbe73705d78"
+        "installedAt": "2026-04-10T01:03:52.083Z",
+        "lastUpdated": "2026-04-10T01:03:52.083Z",
+        "gitCommitSha": "76698eb7e209d9e8bb2585a3244e7343173f704d"
       }
     ],
     "swift-lsp@claude-plugins-official": [
@@ -76,29 +76,38 @@
         "scope": "user",
         "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/swift-lsp/1.0.0",
         "version": "1.0.0",
-        "installedAt": "2025-12-27T04:28:51.120Z",
-        "lastUpdated": "2025-12-27T04:28:51.120Z",
-        "gitCommitSha": "dd0f34cc65ca56bc474862091a2dbdbe73705d78"
+        "installedAt": "2026-04-12T18:34:13.511Z",
+        "lastUpdated": "2026-04-12T18:34:13.511Z",
+        "gitCommitSha": "76698eb7e209d9e8bb2585a3244e7343173f704d"
       }
     ],
-    "document-skills@anthropic-agent-skills": [
+    "code-simplifier@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/anthropic-agent-skills/document-skills/unknown",
-        "version": "unknown",
-        "installedAt": "2026-01-11T21:59:13.189Z",
-        "lastUpdated": "2026-01-11T21:59:13.189Z",
-        "gitCommitSha": "897400762fe4791b73831a5b33857ffaae2c20b8"
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/code-simplifier/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-04-15T13:22:36.364Z",
+        "lastUpdated": "2026-04-15T13:22:36.364Z",
+        "gitCommitSha": "76698eb7e209d9e8bb2585a3244e7343173f704d"
       }
     ],
-    "context-daddy@chipflow-context-daddy": [
+    "dating-skills@dating-skills": [
+      {
+        "scope": "local",
+        "projectPath": "/Users/roberttaylor/Code/Claude/claude-dating-skills",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/dating-skills/dating-skills/ed3ed5c7dbcf",
+        "version": "ed3ed5c7dbcf",
+        "installedAt": "2026-10-18T20:50:39.667Z",
+        "lastUpdated": "2026-10-18T20:50:39.667Z",
+        "gitCommitSha": "ed3ed5c7dbcf880fe862ab468318ac287a2247ef"
+      },
       {
         "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/chipflow-context-daddy/context-daddy/0.13.8",
-        "version": "0.13.8",
-        "installedAt": "2026-02-23T02:26:30.501Z",
-        "lastUpdated": "2026-02-24T02:10:57.379Z",
-        "gitCommitSha": "9a6204b299d539b03a1785bef6ec928ae08e8fdd"
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/dating-skills/dating-skills/ed3ed5c7dbcf",
+        "version": "ed3ed5c7dbcf",
+        "installedAt": "2026-10-18T21:05:58.142Z",
+        "lastUpdated": "2026-10-18T21:05:58.142Z",
+        "gitCommitSha": "ed3ed5c7dbcf880fe862ab468318ac287a2247ef"
       }
     ]
   }

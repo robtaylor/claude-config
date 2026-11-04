@@ -26,6 +26,7 @@
 !/hooks/
 /hooks/node_modules/
 /hooks/dist/
+/hooks/.pending/
 
 !/skills/
 /skills/synced/
@@ -51,5 +52,6 @@ __pycache__/
 *.db-wal
 *.backup-*
 *.backup.*
+*.backup
 *.bak
 *.bak-*

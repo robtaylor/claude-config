@@ -55,7 +55,7 @@ if [ -f "$SETTINGS" ]; then
   while IFS= read -r line; do
     [ -n "$line" ] && ALLOWED_PREFIXES+=("$line")
   done < <(
-    jq -r '.permissions.allow[]? // empty' "$SETTINGS" |
+    jq -r '.allow[]? // empty' "$SETTINGS" |
     grep '^Bash(' |
     sed -n 's/^Bash(\(.*\))$/\1/p' |
     sed 's/:\*$//' |

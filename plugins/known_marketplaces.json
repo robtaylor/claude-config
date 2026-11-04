@@ -1,19 +1,11 @@
 {
   "claude-code-plugins": {
     "source": {
-      "source": "git",
-      "url": "https://github.com/anthropics/claude-code.git"
+      "source": "github",
+      "repo": "anthropics/claude-code"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-code-plugins",
-    "lastUpdated": "2026-02-28T15:37:19.184Z"
-  },
-  "claude-code-workflows": {
-    "source": {
-      "source": "git",
-      "url": "https://github.com/wshobson/agents.git"
-    },
-    "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-code-workflows",
-    "lastUpdated": "2026-02-24T02:10:44.508Z"
+    "lastUpdated": "2026-11-04T13:41:43.570Z"
   },
   "mhattingpete-claude-skills": {
     "source": {
@@ -21,15 +13,7 @@
       "url": "https://github.com/mhattingpete/claude-skills-marketplace.git"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/mhattingpete-claude-skills",
-    "lastUpdated": "2026-02-24T02:10:45.318Z"
-  },
-  "claude-plugins-official": {
-    "source": {
-      "source": "github",
-      "repo": "anthropics/claude-plugins-official"
-    },
-    "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-plugins-official",
-    "lastUpdated": "2026-02-28T15:40:43.629Z"
+    "lastUpdated": "2026-03-25T16:15:32.619Z"
   },
   "anthropic-agent-skills": {
     "source": {
@@ -37,7 +21,7 @@
       "repo": "anthropics/skills"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/anthropic-agent-skills",
-    "lastUpdated": "2026-02-24T02:10:49.244Z"
+    "lastUpdated": "2026-11-04T13:41:43.571Z"
   },
   "chipflow-context-daddy": {
     "source": {
@@ -45,6 +29,30 @@
       "repo": "chipflow/context-daddy"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/chipflow-context-daddy",
-    "lastUpdated": "2026-02-24T02:10:50.458Z"
+    "lastUpdated": "2026-03-25T16:15:36.331Z"
+  },
+  "apple-profiler": {
+    "source": {
+      "source": "git",
+      "url": "https://github.com/robtaylor/apple-profiler.git"
+    },
+    "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/apple-profiler",
+    "lastUpdated": "2026-03-25T16:15:42.636Z"
+  },
+  "claude-plugins-official": {
+    "source": {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official"
+    },
+    "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-plugins-official",
+    "lastUpdated": "2026-11-04T13:41:42.428Z"
+  },
+  "dating-skills": {
+    "source": {
+      "source": "directory",
+      "path": "/Users/roberttaylor/Code/Claude/claude-dating-skills"
+    },
+    "installLocation": "/Users/roberttaylor/Code/Claude/claude-dating-skills",
+    "lastUpdated": "2026-10-18T20:50:19.091Z"
   }
 }

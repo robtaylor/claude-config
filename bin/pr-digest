@@ -1,0 +1,359 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Generate a digest of open PRs the current user authored across GitHub.
+
+Writes:
+  ~/.claude/state/pr-digest.json  (machine-readable, consumed by SessionStart hook)
+  ~/.claude/state/pr-digest.md    (human-readable, for direct reading)
+
+Run on schedule via ~/Library/LaunchAgents/com.claude.pr-digest.plist (every 2d).
+Manual refresh: `uv run ~/.claude/bin/pr-digest` (or just run the file).
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+GH = "/opt/homebrew/bin/gh"
+STATE_DIR = Path.home() / ".claude" / "state"
+
+# PR-watch thresholds
+ACUTE_FRESH_DAYS = 60       # acute PR reasons only count if PR is at least this fresh
+CHRONIC_STALE_DAYS = 90     # PRs older than this without acute reasons are "abandoned"
+CI_RED_HOURS = 24           # PR's CI must be red this long to count as acute
+
+# Main-branch CI thresholds
+RECENT_COMMIT_DAYS = 30     # only check CI on repos with commits-by-me this fresh
+PENDING_RUN_HOURS = 2       # in-progress runs older than this count as "stuck"
+
+# Comment authors we ignore when computing "maintainer awaiting reply".
+BOT_LOGINS = {
+    "blacksmith-sh",
+    "dependabot",
+    "dependabot[bot]",
+    "github-actions",
+    "github-actions[bot]",
+    "codecov",
+    "codecov[bot]",
+    "coveralls",
+    "coveralls[bot]",
+    "renovate",
+    "renovate[bot]",
+    "pre-commit-ci[bot]",
+}
+
+
+def is_bot(login: str | None) -> bool:
+    if not login:
+        return True
+    return login in BOT_LOGINS or login.endswith("[bot]")
+
+
+def gh(*args: str) -> str:
+    return subprocess.check_output([GH, *args], text=True)
+
+
+def gh_json(*args: str):
+    return json.loads(gh(*args))
+
+
+def parse_iso(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def classify(pr: dict, me: str, now: datetime) -> tuple[str, list[str]]:
+    """Return (severity, reasons). severity ∈ {'acute', 'chronic', 'healthy'}.
+
+    - acute: something happened that calls for our attention (review, comment, CI)
+      AND the PR has been active within ACUTE_FRESH_DAYS (so we don't dredge
+      up year-old maintainer comments on PRs we've moved on from).
+    - chronic: no acute signals but stale (>CHRONIC_STALE_DAYS). Backlog noise.
+    - healthy: recent activity, nothing pending.
+    """
+    reasons: list[str] = []
+    updated = parse_iso(pr["updatedAt"])
+    days_since_update = (now - updated).days
+    hours_since_update = (now - updated).total_seconds() / 3600
+
+    reviews = pr.get("latestReviews") or []
+    last_review = next(
+        iter(sorted(
+            [r for r in reviews if r.get("author", {}).get("login") != me],
+            key=lambda r: r.get("submittedAt", ""),
+            reverse=True,
+        )),
+        None,
+    )
+
+    # gh CLI returns these as flat arrays (not GraphQL `{nodes: [...]}`).
+    commits = pr.get("commits") or []
+    last_head_commit_at = commits[-1].get("committedDate") if commits else None
+
+    comments = pr.get("comments") or []
+    last_comment_other = next(
+        iter(sorted(
+            [
+                c for c in comments
+                if (login := c.get("author", {}).get("login")) != me
+                and not is_bot(login)
+            ],
+            key=lambda c: c.get("createdAt", ""),
+            reverse=True,
+        )),
+        None,
+    )
+
+    rollup = pr.get("statusCheckRollup") or []
+    states = [c.get("conclusion") or c.get("state") for c in rollup]
+    ci_state: str | None = None
+    if rollup:
+        if any(s in ("FAILURE", "ERROR", "TIMED_OUT") for s in states):
+            ci_state = "FAILURE"
+        elif all(s == "SUCCESS" for s in states if s):
+            ci_state = "SUCCESS"
+        else:
+            ci_state = "PENDING"
+
+    if pr.get("reviewDecision") == "CHANGES_REQUESTED" and last_review:
+        if not last_head_commit_at or last_head_commit_at < last_review["submittedAt"]:
+            reasons.append("changes_requested_no_push")
+
+    if ci_state == "FAILURE" and hours_since_update > CI_RED_HOURS:
+        reasons.append(f"ci_red_{CI_RED_HOURS}h")
+
+    if last_comment_other and (
+        not last_head_commit_at
+        or last_head_commit_at < last_comment_other["createdAt"]
+    ):
+        reasons.append("maintainer_awaiting_reply")
+
+    # An acute reason only counts if the PR is recent enough that we plausibly
+    # still care; old maintainer-comment threads on long-dead PRs are noise.
+    if reasons and days_since_update <= ACUTE_FRESH_DAYS:
+        return "acute", reasons
+    if days_since_update > CHRONIC_STALE_DAYS:
+        return "chronic", reasons or ["stale_no_signal"]
+    return "healthy", reasons
+
+
+# ---- Main-branch CI watcher ----------------------------------------------
+
+def gather_active_repos(now: datetime) -> list[str]:
+    """Find repos where the user committed in the last RECENT_COMMIT_DAYS days."""
+    since = (now - timedelta(days=RECENT_COMMIT_DAYS)).strftime("%Y-%m-%d")
+    try:
+        commits = gh_json(
+            "search", "commits",
+            "--author=@me",
+            f"--committer-date=>={since}",
+            "--json", "repository",
+            "--limit", "200",
+        )
+    except subprocess.CalledProcessError as e:
+        print(f"WARN: gh search commits failed: {e}", file=sys.stderr)
+        return []
+    return sorted({c["repository"]["fullName"] for c in commits if c.get("repository")})
+
+
+def fetch_repo_ci(repo: str) -> dict | None:
+    try:
+        view = gh_json("repo", "view", repo, "--json", "defaultBranchRef")
+    except subprocess.CalledProcessError:
+        return None
+    default = (view.get("defaultBranchRef") or {}).get("name")
+    if not default:
+        return None
+    try:
+        runs = gh_json(
+            "run", "list", "--repo", repo, "--branch", default, "--limit", "1",
+            "--json", "status,conclusion,workflowName,createdAt,url,headBranch",
+        )
+    except subprocess.CalledProcessError:
+        return {"repo": repo, "default_branch": default, "has_runs": False}
+    if not runs:
+        return {"repo": repo, "default_branch": default, "has_runs": False}
+    r = runs[0]
+    return {
+        "repo": repo,
+        "default_branch": default,
+        "has_runs": True,
+        "status": (r.get("status") or "").lower(),
+        "conclusion": (r.get("conclusion") or "").lower(),
+        "workflow": r.get("workflowName"),
+        "url": r.get("url"),
+        "created_at": r.get("createdAt"),
+    }
+
+
+def classify_repo_ci(ci: dict | None, now: datetime) -> tuple[str, str]:
+    """Return (severity, info). severity ∈ {'broken', 'pending', 'green', 'no_runs'}."""
+    if not ci or not ci.get("has_runs"):
+        return "no_runs", ""
+    status = ci.get("status")
+    conclusion = ci.get("conclusion")
+    if status == "completed":
+        if conclusion in ("failure", "cancelled", "timed_out", "action_required", "startup_failure"):
+            return "broken", conclusion
+        return "green", conclusion or ""
+    age_hours = (now - parse_iso(ci["created_at"])).total_seconds() / 3600
+    if age_hours > PENDING_RUN_HOURS:
+        return "pending", f"{int(age_hours)}h"
+    return "green", "in_progress"
+
+
+def main() -> int:
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    me = gh("api", "user", "--jq", ".login").strip()
+    now = datetime.now(timezone.utc)
+
+    base_prs = gh_json(
+        "search", "prs",
+        "--author=@me", "--state=open",
+        "--json", "url,title,repository,updatedAt,isDraft",
+        "--limit", "500",
+    )
+
+    enriched = []
+    for pr in base_prs:
+        try:
+            detail = gh_json(
+                "pr", "view", pr["url"],
+                "--json",
+                "reviewDecision,statusCheckRollup,latestReviews,comments,commits",
+            )
+        except subprocess.CalledProcessError as e:
+            print(f"WARN: detail fetch failed for {pr['url']}: {e}", file=sys.stderr)
+            detail = {}
+        merged = {**pr, **detail}
+        sev, reasons = classify(merged, me, now)
+        merged["severity"] = sev
+        merged["reasons"] = reasons
+        merged["days_since_update"] = (now - parse_iso(pr["updatedAt"])).days
+        enriched.append(merged)
+
+    enriched.sort(key=lambda p: p["days_since_update"])
+
+    def shape(p: dict) -> dict:
+        return {
+            "url": p["url"],
+            "title": p["title"],
+            "repo": p["repository"]["nameWithOwner"],
+            "reasons": p["reasons"],
+            "days_since_update": p["days_since_update"],
+            "is_draft": p.get("isDraft", False),
+        }
+
+    acute = [shape(p) for p in enriched if p["severity"] == "acute"]
+    healthy = [shape(p) for p in enriched if p["severity"] == "healthy"]
+    chronic = [shape(p) for p in enriched if p["severity"] == "chronic"]
+
+    # ---- Main-branch CI walk ---------------------------------------------
+    print("Walking active repos for default-branch CI...", file=sys.stderr)
+    active_repos = gather_active_repos(now)
+    broken_main = []
+    pending_main = []
+    for repo in active_repos:
+        ci = fetch_repo_ci(repo)
+        sev, info = classify_repo_ci(ci, now)
+        if sev == "broken":
+            broken_main.append({**ci, "info": info})
+        elif sev == "pending":
+            pending_main.append({**ci, "info": info})
+
+    digest = {
+        "generated_at": now.isoformat(),
+        "user": me,
+        "thresholds": {
+            "acute_fresh_days": ACUTE_FRESH_DAYS,
+            "chronic_stale_days": CHRONIC_STALE_DAYS,
+            "ci_red_hours": CI_RED_HOURS,
+            "recent_commit_days": RECENT_COMMIT_DAYS,
+            "pending_run_hours": PENDING_RUN_HOURS,
+        },
+        "acute": acute,
+        "healthy": healthy,
+        "chronic": chronic,
+        "broken_main": broken_main,
+        "pending_main": pending_main,
+        "repos_checked": len(active_repos),
+    }
+
+    (STATE_DIR / "pr-digest.json").write_text(json.dumps(digest, indent=2))
+
+    def render(p: dict) -> str:
+        pr_num = p["url"].rsplit("/", 1)[-1]
+        reasons = (
+            " — **" + ", ".join(r.replace("_", " ") for r in p["reasons"]) + "**"
+            if p["reasons"] else ""
+        )
+        tag = " (draft)" if p.get("is_draft") else ""
+        return (
+            f"- [{p['repo']}#{pr_num}]({p['url']}){tag} — "
+            f"_{p['title']}_{reasons} — {p['days_since_update']}d"
+        )
+
+    lines = [
+        f"# gh digest — {now.strftime('%Y-%m-%d %H:%M UTC')}",
+        "",
+        f"Open PRs: {len(enriched)}  ·  acute: {len(acute)}  "
+        f"·  healthy: {len(healthy)}  ·  chronic: {len(chronic)}",
+        f"Repos checked for default-branch CI: {len(active_repos)}  "
+        f"·  broken: {len(broken_main)}  ·  pending: {len(pending_main)}",
+        "",
+    ]
+    if broken_main or pending_main:
+        lines += ["## Default-branch CI — broken or stuck", ""]
+        for r in broken_main:
+            lines.append(
+                f"- 🔴 [{r['repo']}]({r['url']}) on `{r['default_branch']}` — "
+                f"_{r.get('workflow') or 'workflow'}_ — **{r['info']}**"
+            )
+        for r in pending_main:
+            lines.append(
+                f"- ⏳ [{r['repo']}]({r['url']}) on `{r['default_branch']}` — "
+                f"_{r.get('workflow') or 'workflow'}_ — pending {r['info']}"
+            )
+        lines += [""]
+    if acute:
+        lines += ["## Acute PRs — needs your attention", ""]
+        lines += [render(p) for p in acute]
+        lines += [""]
+    if healthy:
+        lines += ["## Healthy PRs — recently active, nothing pending", ""]
+        lines += [render(p) for p in healthy]
+        lines += [""]
+    if chronic:
+        lines += [
+            f"## Chronic PRs — older than {CHRONIC_STALE_DAYS}d, no fresh signal "
+            f"({len(chronic)} PRs)",
+            "",
+            "_Probably abandoned. Listed for review/closure, not surfaced at "
+            "session start._",
+            "",
+        ]
+        lines += [render(p) for p in chronic]
+        lines += [""]
+    lines += ["---",
+              "Generated by `~/.claude/bin/pr-digest`. Manual refresh: "
+              "run that file."]
+
+    (STATE_DIR / "pr-digest.md").write_text("\n".join(lines) + "\n")
+
+    print(
+        f"OK: {len(enriched)} PRs (acute={len(acute)}, healthy={len(healthy)}, "
+        f"chronic={len(chronic)}); {len(active_repos)} repos checked "
+        f"(broken_main={len(broken_main)}, pending_main={len(pending_main)}) "
+        f"→ {STATE_DIR}",
+        file=sys.stderr,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
