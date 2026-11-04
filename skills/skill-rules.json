@@ -1,0 +1,454 @@
+{
+  "version": "1.0",
+  "description": "Skill activation triggers for Claude Code. Controls when skills automatically suggest or block actions.",
+  "skills": {
+    "commit": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Create git commits with user approval and no Claude attribution",
+      "promptTriggers": {
+        "keywords": [
+          "commit",
+          "git commit",
+          "save changes",
+          "commit changes",
+          "make commit",
+          "push",
+          "push to github",
+          "push changes"
+        ],
+        "intentPatterns": [
+          "(commit|save|push).*?(changes|work|code)",
+          "(git|version control).*?(commit|push)",
+          "(create|make).*?commit",
+          "push.*?(to|github|remote|origin)"
+        ]
+      }
+    },
+    "build": {
+      "type": "workflow",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Meta-skill for feature implementation. Routes based on mode: greenfield, brownfield, or TDD.",
+      "promptTriggers": {
+        "keywords": [
+          "/build",
+          "build a",
+          "build this",
+          "implement feature",
+          "add feature",
+          "create feature",
+          "new feature",
+          "greenfield",
+          "brownfield"
+        ],
+        "intentPatterns": [
+          "(build|create|implement|add).*?(feature|component|module|system)",
+          "(new|add).*?(functionality|capability)",
+          "greenfield|brownfield"
+        ]
+      }
+    },
+    "create_handoff": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Create handoff document for transferring work to a NEW session",
+      "promptTriggers": {
+        "keywords": [
+          "create handoff",
+          "make handoff",
+          "write handoff",
+          "handoff document",
+          "hand off",
+          "done for today",
+          "end session",
+          "switching tasks",
+          "pick this up later",
+          "wrap up"
+        ],
+        "intentPatterns": [
+          "(create|make|write).*?handoff",
+          "(hand|transfer).*?(off|over)",
+          "(done|finished|stopping).*?(today|now|session)",
+          "(end|close|wrap).*?session",
+          "(pick|continue).*?later"
+        ]
+      }
+    },
+    "resume_handoff": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Resume work from handoff document with context analysis",
+      "promptTriggers": {
+        "keywords": [
+          "resume handoff",
+          "continue handoff",
+          "pick up handoff",
+          "resume work",
+          "continue work",
+          "pick up where",
+          "new session"
+        ],
+        "intentPatterns": [
+          "(resume|continue|pick up).*?(handoff|work|session)",
+          "(new|fresh|another).*?session",
+          "where.*?(left off|stopped)"
+        ]
+      }
+    },
+    "github-search": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Search GitHub code, repos, issues, PRs via MCP code execution",
+      "promptTriggers": {
+        "keywords": [
+          "github",
+          "search github",
+          "find repo",
+          "search code",
+          "github issue",
+          "pull request",
+          "PR",
+          "repository"
+        ],
+        "intentPatterns": [
+          "(search|find|look.*?up).*?(github|repo|code|issue|PR)",
+          "(github|repo).*?(search|find)",
+          "(list|show|get).*?(issues|PRs|pull requests)"
+        ]
+      }
+    },
+    "tldr-code": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Token-efficient code context (95% savings) - AST, call graph, CFG, DFG, PDG analysis. Install: uv tool install llm-tldr",
+      "promptTriggers": {
+        "keywords": [
+          "tldr",
+          "tldr tree",
+          "tldr structure",
+          "tldr search",
+          "tldr daemon",
+          "tldr cfg",
+          "tldr dfg",
+          "tldr slice",
+          "tldr impact",
+          "tldr semantic",
+          "tldr calls",
+          "tldr extract",
+          "call graph",
+          "what calls",
+          "who calls",
+          "calls what",
+          "how complex",
+          "complexity",
+          "cyclomatic",
+          "data flow",
+          "where does variable",
+          "variable come from",
+          "what affects",
+          "dependencies",
+          "understand function",
+          "understand code",
+          "how does function",
+          "trace through",
+          "control flow",
+          "program slice",
+          "code analysis",
+          "token efficient"
+        ],
+        "intentPatterns": [
+          "tldr.*?(tree|structure|search|daemon|cfg|dfg|slice|impact)",
+          "(what|who).*?calls.*?(this|function|method)",
+          "(how|very).*?complex.*?(is|function|code)",
+          "(where|what).*?(does|sets).*?variable",
+          "(data|control).*?flow",
+          "(what|which).*?affects.*?(line|code)",
+          "(understand|explain).*?(function|method|code)",
+          "(trace|follow).*?(calls|execution)",
+          "(cyclomatic|complexity).*?(of|for|is)",
+          "(run|use).*?tldr"
+        ]
+      }
+    },
+    "remember": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Store a learning, pattern, or decision in semantic memory for future recall",
+      "promptTriggers": {
+        "keywords": [
+          "/remember",
+          "remember this",
+          "store learning",
+          "save this",
+          "remember that",
+          "store this pattern",
+          "save learning"
+        ],
+        "intentPatterns": [
+          "/remember.*",
+          "(remember|store|save).*?(this|that|learning|pattern)",
+          "(add|put).*?(to|in).*?memory"
+        ]
+      }
+    },
+    "discovery-interview": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Deep interview process to transform vague ideas into detailed specs.",
+      "promptTriggers": {
+        "keywords": [
+          "/discovery",
+          "discovery interview",
+          "figure out what I want",
+          "help me think through",
+          "clarify requirements",
+          "what should I build",
+          "vague idea",
+          "not sure what I need"
+        ],
+        "intentPatterns": [
+          "(discovery|interview).*?(process|session)",
+          "(figure out|clarify|define).*?(what|requirements|needs)",
+          "(help|assist).*?(think through|understand|clarify)",
+          "(vague|unclear).*?(idea|concept|requirements)",
+          "what.*?should.*?(build|implement|create)"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "scout": {
+      "type": "exploration",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Comprehensive codebase exploration - locating, analyzing, and pattern finding",
+      "promptTriggers": {
+        "keywords": [
+          "explore codebase",
+          "find files",
+          "understand code",
+          "brownfield",
+          "existing codebase",
+          "existing project",
+          "legacy code",
+          "understand the codebase",
+          "current implementation",
+          "understand how",
+          "find all usages",
+          "where is",
+          "how does",
+          "search codebase",
+          "code structure",
+          "what calls",
+          "who uses",
+          "trace through",
+          "analyze code",
+          "find patterns"
+        ],
+        "intentPatterns": [
+          "brownfield.*?(plan|implement|feature)",
+          "(existing|legacy).*?(codebase|project|code)",
+          "(explore|understand).*?(codebase|code|system)",
+          "(find|search|locate).*?(files|usages|references)",
+          "how.*?(does|is).*?(implemented|work)",
+          "(what|where|which).*?(calls|uses|imports)",
+          "(before|first).*?(plan|implement).*?(understand|explore)"
+        ]
+      }
+    },
+    "oracle": {
+      "type": "research",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Comprehensive external research using MCP tools (nia, perplexity, firecrawl)",
+      "promptTriggers": {
+        "keywords": [
+          "research",
+          "investigate",
+          "find out",
+          "learn about",
+          "gather information",
+          "what are best practices",
+          "how should we",
+          "what's the best way",
+          "how does",
+          "where is",
+          "understand",
+          "explain",
+          "document",
+          "codebase",
+          "architecture"
+        ],
+        "intentPatterns": [
+          "(research|investigate|explore).*?(topic|approach|options)",
+          "(find out|learn).*?(about|how)",
+          "(what|how).*?(best practices|recommended|should)",
+          "(gather|collect).*?(information|data|knowledge)",
+          "(how|where).*?(does|is|works|implemented)",
+          "(understand|explain|document).*?(codebase|code|system|architecture)"
+        ]
+      }
+    },
+    "plan-agent": {
+      "type": "planning",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Create implementation plans - for brownfield run scout first",
+      "promptTriggers": {
+        "keywords": [
+          "create plan",
+          "make plan",
+          "plan for",
+          "design",
+          "architect",
+          "implementation plan",
+          "how to implement",
+          "planning",
+          "plan feature",
+          "plan implementation",
+          "new feature",
+          "build feature",
+          "add feature",
+          "phased approach",
+          "greenfield",
+          "new project",
+          "start fresh",
+          "from scratch"
+        ],
+        "intentPatterns": [
+          "(create|make|write|draft).*?plan",
+          "(plan|design).*?(implementation|feature|system)",
+          "how.*?(should|would|could).*?implement",
+          "(architect|design).*?(system|feature|solution)",
+          "(start|begin).*?planning",
+          "greenfield.*?(plan|project|feature)",
+          "(new|fresh|scratch).*?project"
+        ]
+      }
+    },
+    "validate-agent": {
+      "type": "validation",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "PRE-implementation: Validate plan tech choices against current best practices and past precedent",
+      "promptTriggers": {
+        "keywords": [
+          "validate plan",
+          "validate the plan",
+          "check plan",
+          "review plan",
+          "validate tech",
+          "validate choices",
+          "before implementing",
+          "ready to implement",
+          "plan looks good",
+          "check precedent",
+          "past handoffs",
+          "done this before",
+          "similar tasks",
+          "rag judge",
+          "judge plan"
+        ],
+        "intentPatterns": [
+          "(validate|check|review).*?plan",
+          "(validate|check).*?(tech|choices|approach)",
+          "(before|ready).*?implement",
+          "(is|does).*?plan.*?(good|ready|valid)",
+          "plan.*?(ready|validated|approved)",
+          "(check|search).*?precedent",
+          "(similar|past).*?(task|handoff|implementation)",
+          "(done|tried).*?before"
+        ]
+      }
+    },
+    "debug-agent": {
+      "type": "debugging",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Investigate issues using codebase exploration, logs, and code search",
+      "promptTriggers": {
+        "keywords": [
+          "debug",
+          "debugging",
+          "investigate",
+          "investigate issue",
+          "find bug",
+          "why is it",
+          "what's wrong",
+          "not working",
+          "error",
+          "broken",
+          "failing",
+          "issue",
+          "problem",
+          "bug",
+          "logs",
+          "check logs"
+        ],
+        "intentPatterns": [
+          "(debug|investigate|diagnose).*?(issue|bug|error|problem)",
+          "(why|what).*?(not working|broken|failing|wrong)",
+          "(find|locate|trace).*?(bug|issue|error|cause)",
+          "(what|why).*?(causing|happened)",
+          "(check|look at|examine).*?(logs|database|state)",
+          "(something|it).*?(broke|failed|crashed)"
+        ]
+      }
+    },
+    "pathfinder": {
+      "type": "research",
+      "enforcement": "suggest",
+      "priority": "critical",
+      "description": "Analyze repository structure, patterns, conventions, and documentation",
+      "promptTriggers": {
+        "keywords": [
+          "research repo",
+          "research this repo",
+          "analyze repo",
+          "analyze this repo",
+          "understand repo",
+          "repo structure",
+          "repo conventions",
+          "repo patterns",
+          "clone and analyze",
+          "new repo",
+          "new repository",
+          "contribution guidelines",
+          "how does this project",
+          "project conventions",
+          "find patterns",
+          "similar implementations"
+        ],
+        "intentPatterns": [
+          "(research|analyze|understand).*?(repo|repository|project)",
+          "(clone|fork).*?(and|then).*?(research|analyze)",
+          "(what|how).*?(conventions|patterns|structure).*?(repo|project)",
+          "(before|want to).*?contribut",
+          "(understand|learn).*?(codebase|project)",
+          "(find|show|get).*?(examples|patterns|similar)"
+        ]
+      }
+    }
+  },
+  "notes": {
+    "enforcement_types": {
+      "suggest": "Skill suggestion appears but doesn't block execution",
+      "block": "Requires skill to be used before proceeding (guardrail)",
+      "warn": "Shows warning but allows proceeding"
+    },
+    "priority_levels": {
+      "critical": "Highest - Always trigger when matched",
+      "high": "Important - Trigger for most matches",
+      "medium": "Moderate - Trigger for clear matches",
+      "low": "Optional - Trigger only for explicit matches"
+    }
+  }
+}

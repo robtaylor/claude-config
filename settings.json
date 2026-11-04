@@ -1,300 +1,5 @@
 {
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/pipe-stage-permissions.sh",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/pipe-stage-learn.sh",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  },
-  "enabledPlugins": {
-    "pr-review-toolkit@claude-code-plugins": false,
-    "code-refactoring@claude-code-workflows": true,
-    "context-management@claude-code-workflows": false,
-    "visual-documentation-skills@mhattingpete-claude-skills": true,
-    "pyright-lsp@claude-plugins-official": false,
-    "clangd-lsp@claude-plugins-official": false,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "swift-lsp@claude-plugins-official": false,
-    "document-skills@anthropic-agent-skills": true,
-    "context-daddy@chipflow-context-daddy": true
-  },
-  "alwaysThinkingEnabled": true,
-  "autoUpdatesChannel": "stable",
-  "skipDangerousModePermissionPrompt": false,
-  "feedbackSurveyState": {
-    "lastShownTime": 1757592786790
-  },
   "permissions": {
-    "allow": [
-      "Read(/**)",
-      "Edit(/**)",
-      "Edit(//tmp/claude/**)",
-      "Write(/**)",
-      "Write(//tmp/claude/**)",
-      "Glob(**)",
-      "Grep(**)",
-      "LS(**)",
-      "NotebookRead(**)",
-      "NotebookEdit(**)",
-      "TodoRead(**)",
-      "TodoWrite(**)",
-      "Task(**)",
-      "WebFetch(domain:docs.anthropic.com)",
-      "WebFetch(domain:localhost)",
-      "WebFetch(domain:127.0.0.1)",
-      "WebFetch(domain:github.com)",
-      "WebFetch(domain:n8n.io)",
-      "WebFetch(domain:api.openai.com)",
-      "WebFetch(domain:api.anthropic.com)",
-      "Bash(git:*)",
-      "Bash(gh:*)",
-      "Bash(docker ps:*)",
-      "Bash(docker logs:*)",
-      "Bash(docker inspect:*)",
-      "Bash(docker start:*)",
-      "Bash(docker stop:*)",
-      "Bash(docker restart:*)",
-      "Bash(docker rm:*)",
-      "Bash(docker kill:*)",
-      "Bash(docker images:*)",
-      "Bash(docker pull:*)",
-      "Bash(docker build:*)",
-      "Bash(docker tag:*)",
-      "Bash(docker push:*)",
-      "Bash(docker volume:*)",
-      "Bash(docker system:*)",
-      "Bash(docker info:*)",
-      "Bash(docker version:*)",
-      "Bash(docker exec * printenv*)",
-      "Bash(docker exec * cat *)",
-      "Bash(docker exec * ls *)",
-      "Bash(docker exec * rm *)",
-      "Bash(docker exec * n8n *)",
-      "Bash(docker exec * psql *)",
-      "Bash(docker exec * pg_dump *)",
-      "Bash(docker exec * pg_restore *)",
-      "Bash(docker exec * mysql *)",
-      "Bash(docker exec * mysqldump *)",
-      "Bash(docker exec * mongo *)",
-      "Bash(docker exec * mongosh *)",
-      "Bash(docker exec * redis-cli *)",
-      "Bash(docker compose:*)",
-      "Bash(docker-compose:*)",
-      "Bash(kubectl:*)",
-      "Bash(helm:*)",
-      "Bash(minikube:*)",
-      "Bash(kind:*)",
-      "Bash(cargo:*)",
-      "Bash(rustc:*)",
-      "Bash(rustup:*)",
-      "Bash(npm:*)",
-      "Bash(npx:*)",
-      "Bash(node:*)",
-      "Bash(yarn:*)",
-      "Bash(pnpm:*)",
-      "Bash(bun:*)",
-      "Bash(bunx:*)",
-      "Bash(deno:*)",
-      "Bash(go:*)",
-      "Bash(python:*)",
-      "Bash(python3:*)",
-      "Bash(pip:*)",
-      "Bash(pip3:*)",
-      "Bash(uv:*)",
-      "Bash(gem:*)",
-      "Bash(bundle:*)",
-      "Bash(ruby:*)",
-      "Bash(rake:*)",
-      "Bash(java:*)",
-      "Bash(javac:*)",
-      "Bash(mvn:*)",
-      "Bash(gradle:*)",
-      "Bash(php:*)",
-      "Bash(composer:*)",
-      "Bash(make:*)",
-      "Bash(ls:*)",
-      "Bash(cat:*)",
-      "Bash(less:*)",
-      "Bash(more:*)",
-      "Bash(head:*)",
-      "Bash(tail:*)",
-      "Bash(tree:*)",
-      "Bash(pwd:*)",
-      "Bash(basename:*)",
-      "Bash(dirname:*)",
-      "Bash(realpath:*)",
-      "Bash(readlink:*)",
-      "Bash(stat:*)",
-      "Bash(file:*)",
-      "Bash(wc:*)",
-      "Bash(diff:*)",
-      "Bash(cp:*)",
-      "Bash(mv:*)",
-      "Bash(mkdir:*)",
-      "Bash(rmdir:*)",
-      "Bash(touch:*)",
-      "Bash(grep:*)",
-      "Bash(egrep:*)",
-      "Bash(fgrep:*)",
-      "Bash(sed:*)",
-      "Bash(awk:*)",
-      "Bash(cut:*)",
-      "Bash(sort:*)",
-      "Bash(uniq:*)",
-      "Bash(find:*)",
-      "Bash(tr:*)",
-      "Bash(fold:*)",
-      "Bash(column:*)",
-      "Bash(paste:*)",
-      "Bash(join:*)",
-      "Bash(split:*)",
-      "Bash(csplit:*)",
-      "Bash(tee:*)",
-      "Bash(xargs:*)",
-      "Bash(curl:*)",
-      "Bash(wget:*)",
-      "Bash(tar:*)",
-      "Bash(zip:*)",
-      "Bash(unzip:*)",
-      "Bash(gzip:*)",
-      "Bash(gunzip:*)",
-      "Bash(bzip2:*)",
-      "Bash(bunzip2:*)",
-      "Bash(xz:*)",
-      "Bash(unxz:*)",
-      "Bash(7z:*)",
-      "Bash(date:*)",
-      "Bash(whoami:*)",
-      "Bash(hostname:*)",
-      "Bash(uname:*)",
-      "Bash(which:*)",
-      "Bash(whereis:*)",
-      "Bash(id:*)",
-      "Bash(groups:*)",
-      "Bash(df:*)",
-      "Bash(du:*)",
-      "Bash(free:*)",
-      "Bash(uptime:*)",
-      "Bash(type:*)",
-      "Bash(ps:*)",
-      "Bash(pgrep:*)",
-      "Bash(pidof:*)",
-      "Bash(pstree:*)",
-      "Bash(kill:*)",
-      "Bash(pkill:*)",
-      "Bash(killall:*)",
-      "Bash(jobs:*)",
-      "Bash(sleep:*)",
-      "Bash(wait:*)",
-      "Bash(time:*)",
-      "Bash(timeout:*)",
-      "Bash(ping:*)",
-      "Bash(nslookup:*)",
-      "Bash(dig:*)",
-      "Bash(host:*)",
-      "Bash(traceroute:*)",
-      "Bash(ss:*)",
-      "Bash(netstat:*)",
-      "Bash(nc:*)",
-      "Bash(ip:*)",
-      "Bash(ifconfig:*)",
-      "Bash(lsof:*)",
-      "Bash(sudo lsof:*)",
-      "Bash(psql:*)",
-      "Bash(pg_dump:*)",
-      "Bash(pg_restore:*)",
-      "Bash(createdb:*)",
-      "Bash(mysql:*)",
-      "Bash(mysqldump:*)",
-      "Bash(mongosh:*)",
-      "Bash(mongodump:*)",
-      "Bash(mongorestore:*)",
-      "Bash(mongoexport:*)",
-      "Bash(mongoimport:*)",
-      "Bash(sqlite3:*)",
-      "Bash(redis-cli:*)",
-      "Bash(brew:*)",
-      "Bash(sudo apt:*)",
-      "Bash(sudo apt-get:*)",
-      "Bash(apt:*)",
-      "Bash(dpkg:*)",
-      "Bash(sudo dpkg:*)",
-      "Bash(openssl x509:*)",
-      "Bash(openssl rand:*)",
-      "Bash(openssl req:*)",
-      "Bash(openssl genrsa:*)",
-      "Bash(openssl verify:*)",
-      "Bash(uuidgen:*)",
-      "Bash(systemctl status:*)",
-      "Bash(systemctl start:*)",
-      "Bash(systemctl stop:*)",
-      "Bash(systemctl restart:*)",
-      "Bash(journalctl:*)",
-      "Bash(sudo systemctl:*)",
-      "Bash(sudo journalctl:*)",
-      "Bash(sudo service:*)",
-      "Bash(nvm:*)",
-      "Bash(pyenv:*)",
-      "Bash(rbenv:*)",
-      "Bash(asdf:*)",
-      "Bash(direnv:*)",
-      "Bash(jq:*)",
-      "Bash(yq:*)",
-      "Bash(echo:*)",
-      "Bash(printf:*)",
-      "Bash(test:*)",
-      "Bash(seq:*)",
-      "Bash(bc:*)",
-      "Bash(expr:*)",
-      "Bash(true:*)",
-      "Bash(false:*)",
-      "Bash(env:*)",
-      "Bash(printenv:*)",
-      "Bash(md5sum:*)",
-      "Bash(sha1sum:*)",
-      "Bash(sha256sum:*)",
-      "Bash(sha512sum:*)",
-      "Bash(shasum:*)",
-      "Bash(bash scripts/*)",
-      "Bash(sh scripts/*)",
-      "Bash(./scripts/*)",
-      "Bash(chmod:*)",
-      "Bash(open:*)",
-      "Bash(watch:*)",
-      "Bash(tmux:*)",
-      "Bash(screen:*)",
-      "Bash(actionlint:*)",
-      "Bash(claude:*)",
-      "Bash(gsutil:*)",
-      "Bash(vercel:*)",
-      "Bash(nvidia-smi:*)",
-      "Bash(nix:*)",
-      "mcp__plugin_context-daddy_repo-map__*",
-      "mcp__plugin_context-daddy_goals__*"
-    ],
     "deny": [
       "Bash(rm -rf /*)",
       "Bash(rm -rf /)",
@@ -387,6 +92,720 @@
       "Bash(exec < /dev/tcp/*)",
       "Bash(exec > /dev/tcp/*)",
       "Bash(exec 3<>/dev/tcp/*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/pipe-stage-learn.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/typescript-preflight.mjs",
+            "timeout": 40
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/compiler-in-the-loop.mjs",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/post-edit-notify.mjs",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/post-edit-diagnostics.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/handoff-index.mjs"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/hook_launcher.py post-tool-use-tracker",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/post_tool_use.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/import-validator.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/import-error-detector.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/simplify-tracker.sh post-bash",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/pre-compact-continuity.mjs"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/pre-tool-use-broadcast.mjs"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/pipe-stage-permissions.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/path-rules.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/tldr-read-enforcer.mjs",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/smart-search-router.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/tldr-context-inject.mjs",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/arch-context-inject.mjs",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/file-claims.mjs",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/edit-context-inject.mjs",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/signature-helper.mjs",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/simplify-tracker.sh pre-bash",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/simplify-tracker.sh pre-skill",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/session-end-cleanup.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/session-outcome.mjs"
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/session_end.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/persist-project-dir.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/session_start.sh"
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/session-register.mjs",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/hook_launcher.py session-symbol-index",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/pr-watch-banner.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/ci-current-repo.sh",
+            "timeout": 8
+          }
+        ]
+      },
+      {
+        "matcher": "resume|compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/session-start-continuity.mjs"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/session-start-tldr-cache.mjs",
+            "timeout": 2
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/hook_launcher.py auto-handoff-stop"
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/stop_hook.sh"
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/compiler-in-the-loop-stop.mjs"
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/hooks/stamp-last-message.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/skill-activation-prompt.mjs"
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/memory-awareness.mjs",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node $HOME/.claude/hooks/dist/impact-refactor.mjs",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/user_prompt_submit.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/roberttaylor/.config/iterm2/cc-status"
+          }
+        ]
+      }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "uv run $HOME/.claude/scripts/status.py"
+  },
+  "enabledPlugins": {
+    "apple-profiler@apple-profiler": true,
+    "clangd-lsp@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": false,
+    "visual-documentation-skills@mhattingpete-claude-skills": false,
+    "dating-skills@dating-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "dating-skills": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/roberttaylor/Code/Claude/claude-dating-skills"
+      }
+    }
+  },
+  "remote": {
+    "defaultEnvironmentId": "env_018UnoS5vVv3ZEM3pL4exiW9"
+  },
+  "autoUpdatesChannel": "latest",
+  "tui": "fullscreen",
+  "agentPushNotifEnabled": true,
+  "allow": [
+    "Read(/**)",
+    "Edit(/**)",
+    "Edit(//tmp/claude/**)",
+    "Read(//tmp/claude/**)",
+    "Write//tmp/claude/**)",
+    "Write(/**)",
+    "Write(//tmp/claude/**)",
+    "Bash(claude --version)",
+    "Glob(**)",
+    "Grep(**)",
+    "LS(**)",
+    "NotebookRead(**)",
+    "NotebookEdit(**)",
+    "TodoRead(**)",
+    "TodoWrite(**)",
+    "Task(**)",
+    "WebFetch(domain:docs.anthropic.com)",
+    "WebFetch(domain:localhost)",
+    "WebFetch(domain:127.0.0.1)",
+    "WebFetch(domain:github.com)",
+    "WebFetch(domain:n8n.io)",
+    "WebFetch(domain:api.openai.com)",
+    "WebFetch(domain:api.anthropic.com)",
+    "Bash(git:*)",
+    "Bash(gh:*)",
+    "Bash(docker ps:*)",
+    "Bash(docker logs:*)",
+    "Bash(docker inspect:*)",
+    "Bash(docker start:*)",
+    "Bash(docker stop:*)",
+    "Bash(docker restart:*)",
+    "Bash(docker rm:*)",
+    "Bash(docker kill:*)",
+    "Bash(docker images:*)",
+    "Bash(docker pull:*)",
+    "Bash(docker build:*)",
+    "Bash(docker tag:*)",
+    "Bash(docker push:*)",
+    "Bash(docker volume:*)",
+    "Bash(docker system:*)",
+    "Bash(docker info:*)",
+    "Bash(docker version:*)",
+    "Bash(docker exec * printenv*)",
+    "Bash(docker exec * cat *)",
+    "Bash(docker exec * ls *)",
+    "Bash(docker exec * rm *)",
+    "Bash(docker exec * n8n *)",
+    "Bash(docker exec * psql *)",
+    "Bash(docker exec * pg_dump *)",
+    "Bash(docker exec * pg_restore *)",
+    "Bash(docker exec * mysql *)",
+    "Bash(docker exec * mysqldump *)",
+    "Bash(docker exec * mongo *)",
+    "Bash(docker exec * mongosh *)",
+    "Bash(docker exec * redis-cli *)",
+    "Bash(docker compose:*)",
+    "Bash(docker-compose:*)",
+    "Bash(kubectl:*)",
+    "Bash(helm:*)",
+    "Bash(minikube:*)",
+    "Bash(kind:*)",
+    "Bash(cargo:*)",
+    "Bash(rustc:*)",
+    "Bash(rustup:*)",
+    "Bash(npm:*)",
+    "Bash(npx:*)",
+    "Bash(node:*)",
+    "Bash(yarn:*)",
+    "Bash(pnpm:*)",
+    "Bash(bun:*)",
+    "Bash(bunx:*)",
+    "Bash(deno:*)",
+    "Bash(go:*)",
+    "Bash(python:*)",
+    "Bash(python3:*)",
+    "Bash(pip:*)",
+    "Bash(pip3:*)",
+    "Bash(uv:*)",
+    "Bash(gem:*)",
+    "Bash(bundle:*)",
+    "Bash(ruby:*)",
+    "Bash(rake:*)",
+    "Bash(java:*)",
+    "Bash(javac:*)",
+    "Bash(mvn:*)",
+    "Bash(gradle:*)",
+    "Bash(php:*)",
+    "Bash(composer:*)",
+    "Bash(cmake:*)",
+    "Bash(make:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(less:*)",
+    "Bash(more:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(tree:*)",
+    "Bash(pwd:*)",
+    "Bash(basename:*)",
+    "Bash(dirname:*)",
+    "Bash(realpath:*)",
+    "Bash(readlink:*)",
+    "Bash(stat:*)",
+    "Bash(file:*)",
+    "Bash(wc:*)",
+    "Bash(diff:*)",
+    "Bash(cp:*)",
+    "Bash(mv:*)",
+    "Bash(mkdir:*)",
+    "Bash(rmdir:*)",
+    "Bash(touch:*)",
+    "Bash(grep:*)",
+    "Bash(egrep:*)",
+    "Bash(fgrep:*)",
+    "Bash(sed:*)",
+    "Bash(awk:*)",
+    "Bash(cut:*)",
+    "Bash(sort:*)",
+    "Bash(uniq:*)",
+    "Bash(find:*)",
+    "Bash(tr:*)",
+    "Bash(fold:*)",
+    "Bash(column:*)",
+    "Bash(paste:*)",
+    "Bash(join:*)",
+    "Bash(split:*)",
+    "Bash(csplit:*)",
+    "Bash(tee:*)",
+    "Bash(xargs:*)",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(tar:*)",
+    "Bash(zip:*)",
+    "Bash(unzip:*)",
+    "Bash(gzip:*)",
+    "Bash(gunzip:*)",
+    "Bash(bzip2:*)",
+    "Bash(bunzip2:*)",
+    "Bash(xz:*)",
+    "Bash(unxz:*)",
+    "Bash(7z:*)",
+    "Bash(date:*)",
+    "Bash(whoami:*)",
+    "Bash(hostname:*)",
+    "Bash(uname:*)",
+    "Bash(which:*)",
+    "Bash(whereis:*)",
+    "Bash(id:*)",
+    "Bash(groups:*)",
+    "Bash(df:*)",
+    "Bash(du:*)",
+    "Bash(free:*)",
+    "Bash(uptime:*)",
+    "Bash(type:*)",
+    "Bash(ps:*)",
+    "Bash(pgrep:*)",
+    "Bash(pidof:*)",
+    "Bash(pstree:*)",
+    "Bash(kill:*)",
+    "Bash(pkill:*)",
+    "Bash(killall:*)",
+    "Bash(jobs:*)",
+    "Bash(sleep:*)",
+    "Bash(wait:*)",
+    "Bash(time:*)",
+    "Bash(timeout:*)",
+    "Bash(ping:*)",
+    "Bash(nslookup:*)",
+    "Bash(dig:*)",
+    "Bash(host:*)",
+    "Bash(traceroute:*)",
+    "Bash(ss:*)",
+    "Bash(netstat:*)",
+    "Bash(nc:*)",
+    "Bash(ip:*)",
+    "Bash(ifconfig:*)",
+    "Bash(lsof:*)",
+    "Bash(sudo lsof:*)",
+    "Bash(psql:*)",
+    "Bash(pg_dump:*)",
+    "Bash(pg_restore:*)",
+    "Bash(createdb:*)",
+    "Bash(mysql:*)",
+    "Bash(mysqldump:*)",
+    "Bash(mongosh:*)",
+    "Bash(mongodump:*)",
+    "Bash(mongorestore:*)",
+    "Bash(mongoexport:*)",
+    "Bash(mongoimport:*)",
+    "Bash(sqlite3:*)",
+    "Bash(redis-cli:*)",
+    "Bash(brew:*)",
+    "Bash(sudo apt:*)",
+    "Bash(sudo apt-get:*)",
+    "Bash(apt:*)",
+    "Bash(dpkg:*)",
+    "Bash(sudo dpkg:*)",
+    "Bash(openssl x509:*)",
+    "Bash(openssl rand:*)",
+    "Bash(openssl req:*)",
+    "Bash(openssl genrsa:*)",
+    "Bash(openssl verify:*)",
+    "Bash(uuidgen:*)",
+    "Bash(systemctl status:*)",
+    "Bash(systemctl start:*)",
+    "Bash(systemctl stop:*)",
+    "Bash(systemctl restart:*)",
+    "Bash(journalctl:*)",
+    "Bash(sudo systemctl:*)",
+    "Bash(sudo journalctl:*)",
+    "Bash(sudo service:*)",
+    "Bash(nvm:*)",
+    "Bash(pyenv:*)",
+    "Bash(rbenv:*)",
+    "Bash(asdf:*)",
+    "Bash(direnv:*)",
+    "Bash(jq:*)",
+    "Bash(yq:*)",
+    "Bash(echo:*)",
+    "Bash(printf:*)",
+    "Bash(test:*)",
+    "Bash(seq:*)",
+    "Bash(bc:*)",
+    "Bash(expr:*)",
+    "Bash(true:*)",
+    "Bash(false:*)",
+    "Bash(env:*)",
+    "Bash(printenv:*)",
+    "Bash(md5sum:*)",
+    "Bash(sha1sum:*)",
+    "Bash(sha256sum:*)",
+    "Bash(sha512sum:*)",
+    "Bash(shasum:*)",
+    "Bash(bash scripts/*)",
+    "Bash(sh scripts/*)",
+    "Bash(./scripts/*)",
+    "Bash(chmod:*)",
+    "Bash(open:*)",
+    "Bash(watch:*)",
+    "Bash(tmux:*)",
+    "Bash(screen:*)",
+    "Bash(actionlint:*)",
+    "Bash(claude:*)",
+    "Bash(gsutil:*)",
+    "Bash(vercel:*)",
+    "Bash(nvidia-smi:*)",
+    "Bash(nix:*)",
+    "Bash(hf:*)",
+    "Bash(huggingface-cli:*)",
+    "Bash(xctrace:*)",
+    "Bash(ctest:*)",
+    "mcp__plugin_context-daddy_repo-map__*",
+    "mcp__plugin_context-daddy_goals__*",
+    "Edit(.claude/TOOLS.md)",
+    "Write(.claude/TOOLS.md)",
+    "Edit(.claude/learnings.md)",
+    "Write(.claude/learnings.md)",
+    "Edit(.claude/narrative.md)",
+    "Write(.claude/narrative.md)",
+    "Bash(fly:*)",
+    "mcp__xcodebuild__*"
+  ],
+  "semantic_search": {
+    "auto_reindex_threshold": 20,
+    "enabled": true,
+    "model": "bge-large-en-v1.5"
   }
 }
