@@ -1,33 +1,55 @@
-# Credentials and secrets
-.google/
+# ~/.claude is mostly Claude Code runtime state (sessions, projects, caches,
+# history, telemetry) that changes constantly and can hold sensitive data.
+# Allowlist: ignore everything at the top level, then re-include only the
+# hand-maintained config. New runtime dirs Claude Code adds stay ignored.
+/*
+
+# Top-level config and guides
+!/.gitignore
+!/.tldrignore
+!/CLAUDE.md
+!/settings.json
+!/learnings.md
+!/C_CPP_DEBUGGING.md
+!/FORKED_DEPS_WORKFLOW.md
+!/GPU_PROFILING.md
+!/PROSE_STYLE.md
+!/PR_WATCH.md
+
+# Hand-maintained directories
+!/adr/
+!/agents/
+!/bin/
+!/rules/
+!/scripts/
+
+!/hooks/
+/hooks/node_modules/
+/hooks/dist/
+
+!/skills/
+/skills/synced/
+
+# Plugins: only the declarative config and the local braintrust plugin
+!/plugins/
+/plugins/*
+!/plugins/config.json
+!/plugins/installed_plugins.json
+!/plugins/known_marketplaces.json
+!/plugins/braintrust-tracing/
+
+# Never commit, anywhere in the tree
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.token
+.env
+.env.*
 *.db
-
-# Conversation and shell history (could contain sensitive project data)
-history.jsonl
-shell-snapshots/
-
-# Telemetry and analytics
-telemetry/
-statsig/
-stats-cache.json
-
-# Runtime and cache files
-plugins/cache/
-plugins/install-counts-cache.json
-plugins/marketplaces/
-file-history/
-
-# Project-specific and debug data
-projects/
-debug/
-local/
-
-# Plans and todos (could contain sensitive project information)
-plans/
-todos/
-
-# Backups
+*.db-shm
+*.db-wal
+*.backup-*
 *.backup.*
-
-# Large config file (verify before committing)
-claude.json
+*.bak
+*.bak-*
