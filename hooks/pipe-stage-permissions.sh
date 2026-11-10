@@ -15,6 +15,15 @@
 #   their values are project-local; checked against local allowlist if not.
 # - A companion PostToolUse hook (pipe-stage-learn.sh) auto-captures
 #   user approvals into the local allowlist.
+#
+# Design: the command is split into stages on |, ||, && and ; outside
+# quotes, backticks and parentheses, and each stage is checked on its own.
+# The hook returns "allow" only when every stage matches. Otherwise it
+# exits 0 with no decision, so the normal permission flow (prompt or auto
+# mode) runs. A stage that contains $(...), backticks, <(...) or >(...) is
+# never auto-allowed, because the substituted command is not checked.
+# Prefer this staged approach to a single regex over the whole command,
+# which breaks on nesting and quoting.
 
 set -eo pipefail
 
@@ -354,6 +363,14 @@ for stage in "${STAGES[@]}"; do
       [ -z "$clean" ] && continue
       ;;
   esac
+
+  # Command and process substitutions run commands this hook never sees,
+  # so a stage containing one is never auto-allowed.
+  if [[ "$stage" == *'$('* || "$stage" == *'`'* || "$stage" == *'<('* || "$stage" == *'>('* ]]; then
+    all_match=false
+    unmatched_stage="$clean"
+    break
+  fi
 
   if ! matches_allowed "$clean"; then
     all_match=false
