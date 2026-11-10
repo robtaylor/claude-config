@@ -106,7 +106,7 @@ Bot logins to ignore in the "maintainer awaiting reply" check live in
 ## Trade-offs
 
 The design choices are recorded in
-[`~/.claude/adr/0001-pr-watch-system.md`](adr/0001-pr-watch-system.md).
+[Decision 0001](docs/architecture/decisions/0001-pr-watch-system.md).
 Tl;dr: launchd over Claude scheduled remote agent, `gh search prs` over
 filesystem walking, severity tiers over a flat threshold, bash hook over
 Node/TypeScript.

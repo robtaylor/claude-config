@@ -38,9 +38,10 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 Follow `~/.claude/rules/repo-scaffolding-check.md`. The repo/dir you edit **may
 differ from the session root (`$CLAUDE_PROJECT_DIR`)**, and a subagent does NOT
 auto-load the `CLAUDE.md` of a non-root repo. Before editing, read that repo's
-`CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md`, its `docs/` and `docs/adr/`, and
+`CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md`, its `docs/` and decision records
+(`docs/architecture/decisions/`, or `docs/adr/` in older repos), and
 its build/test conventions; mirror the closest existing pattern rather than
-inventing one, and cite the docs/ADRs you relied on.
+inventing one, and cite the docs and decisions you relied on.
 
 ## Step 2: Quick Analysis
 
@@ -108,4 +109,4 @@ Generated: [timestamp]
 4. **Be fast** - minimize tool calls
 5. **Know limits** - escalate to Kraken if change grows in scope
 6. **Write to output file** - don't just return text
-7. **Read repo scaffolding first** - In a repo that isn't the session root, read its CLAUDE.md/AGENTS.md/docs/ADRs before editing — see `~/.claude/rules/repo-scaffolding-check.md`
+7. **Read repo scaffolding first** - In a repo that isn't the session root, read its CLAUDE.md/AGENTS.md/docs and decisions before editing — see `~/.claude/rules/repo-scaffolding-check.md`

@@ -38,9 +38,10 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 Follow `~/.claude/rules/repo-scaffolding-check.md`. The repo you refactor/migrate
 **may differ from the session root (`$CLAUDE_PROJECT_DIR`)**, and a subagent does
 NOT auto-load the `CLAUDE.md` of a non-root repo. Read that repo's `CLAUDE.md` /
-`AGENTS.md` / `CONTRIBUTING.md`, its `docs/` and `docs/adr/` (ADRs are the source
+`AGENTS.md` / `CONTRIBUTING.md`, its `docs/` and decision records
+(`docs/architecture/decisions/`, or `docs/adr/` in older repos; decisions are the source
 of truth for *why*), and its build/test conventions before designing the plan;
-match existing patterns and cite the docs/ADRs you relied on.
+match existing patterns and cite the docs and decisions you relied on.
 
 ## Step 2: Analyze Current State
 
@@ -228,7 +229,7 @@ function oldFunction() {
 5. **Plan rollback** - every phase needs an escape hatch
 6. **Consider consumers** - maintain compatibility where needed
 7. **Write to shared plans** - persist for other agents
-8. **Read repo scaffolding first** - In a repo that isn't the session root, read its CLAUDE.md/AGENTS.md/docs/ADRs before planning — see `~/.claude/rules/repo-scaffolding-check.md`
+8. **Read repo scaffolding first** - In a repo that isn't the session root, read its CLAUDE.md/AGENTS.md/docs and decisions before planning — see `~/.claude/rules/repo-scaffolding-check.md`
 
 ---
 

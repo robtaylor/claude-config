@@ -42,4 +42,4 @@ The passive PR-watch system (`~/.claude/PR_WATCH.md`) catches CI failures eventu
 
 ## Sister system
 
-For passive cross-repo CI checks while not in a session, see [`~/.claude/PR_WATCH.md`](../PR_WATCH.md). Decision history in [`~/.claude/adr/0001-pr-watch-system.md`](../adr/0001-pr-watch-system.md).
+For passive cross-repo CI checks while not in a session, see [`~/.claude/PR_WATCH.md`](../PR_WATCH.md). Decision history in [Decision 0001](../docs/architecture/decisions/0001-pr-watch-system.md).

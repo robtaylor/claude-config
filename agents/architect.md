@@ -39,9 +39,10 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 Follow `~/.claude/rules/repo-scaffolding-check.md`. The repo you design against
 **may differ from the session root (`$CLAUDE_PROJECT_DIR`)**, and a subagent does
 NOT auto-load the `CLAUDE.md` of a non-root repo. Read that repo's `CLAUDE.md` /
-`AGENTS.md`, its `docs/` and especially `docs/adr/` (ADRs are the source of truth
+`AGENTS.md`, its `docs/` and especially decision records
+(`docs/architecture/decisions/`, or `docs/adr/` in older repos; decisions are the source of truth
 for *why*), and its conventions before producing a design — a plan that ignores
-the repo's own decisions lands out-of-idiom. Cite the docs/ADRs you relied on.
+the repo's own decisions lands out-of-idiom. Cite the docs and decisions you relied on.
 
 ## Step 2: Codebase Analysis
 

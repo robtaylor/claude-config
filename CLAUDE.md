@@ -11,7 +11,7 @@
 - **Temp files**: Use `/tmp/claude/`.
 - **Assertions**: Add assertions for your assumptions.
 - **Actively address fragility**: Address any areas of code fragility raised by simplify or code review.
-- **Read repo scaffolding first**: Before implementing in a repo, read its `CLAUDE.md`/`AGENTS.md`/`docs/`/`docs/adr/` and follow its conventions. Applies to me AND to any agent I spawn — a subagent does NOT auto-load the `CLAUDE.md` of a repo that isn't the session root, so when delegating work in a sibling/vendored/cloned repo, ensure the agent reads that repo's scaffolding explicitly. See `~/.claude/rules/repo-scaffolding-check.md`.
+- **Read repo scaffolding first**: Before implementing in a repo, read its `CLAUDE.md`/`AGENTS.md`/`docs/` (especially `docs/architecture/` and its decision records, or `docs/adr/` in older repos) and follow its conventions. Applies to me AND to any agent I spawn — a subagent does NOT auto-load the `CLAUDE.md` of a repo that isn't the session root, so when delegating work in a sibling/vendored/cloned repo, ensure the agent reads that repo's scaffolding explicitly. See `~/.claude/rules/repo-scaffolding-check.md`.
 - **NEVER** delete a .env
 
 ## Plan Mode
@@ -111,9 +111,13 @@ Co-developed-by: Claude Code v2.0.76 (claude-opus-4-6)
 - Open upstream PRs *and* default-branch CI for every repo you've pushed to recently are tracked passively by `~/.claude/PR_WATCH.md` (launchd-driven digest every 6h + two SessionStart banners). Acute items appear at session start; full list in `~/.claude/state/pr-digest.md`.
 - After a successful `git push` to a repo with GitHub Actions, follow `~/.claude/rules/post-push-ci-check.md` — watch CI in background, report only on failure.
 
+# Project docs
+
+Projects follow the docs discipline in <https://github.com/robtaylor/claude-project-discipline> (local copy `~/Code/claude-project-discipline`): area docs in `docs/architecture/`, immutable decision records in `docs/architecture/decisions/`, plans in `docs/plans/`, one handoff per thread in `docs/handoffs/`. To adopt it in a repo, or migrate one from `docs/adr/`, follow that repo's `src/adopting.md` and use `docs/scripts/doctool.py`. A repo's own `CLAUDE.md` takes precedence.
+
 # ~/.claude conventions
 
-- **ADRs** for non-obvious design choices in `~/.claude/` (hooks, scripts, agents, conventions) live in `~/.claude/adr/`. Format and when-to-use rules: [`~/.claude/adr/README.md`](~/.claude/adr/README.md). Add one whenever you'd want future-you to understand the *why* behind a setup decision.
+- `~/.claude/` uses the same discipline. Decisions about hooks, scripts, agents and conventions go in `~/.claude/docs/architecture/decisions/` (`uv run docs/scripts/doctool.py new decision "<title>"`, then `lint`); the architecture map is `~/.claude/docs/architecture/README.md`.
 - Long-form topic guides (debugging, profiling, workflows) live at the top level: `~/.claude/C_CPP_DEBUGGING.md`, `~/.claude/GPU_PROFILING.md`, `~/.claude/FORKED_DEPS_WORKFLOW.md`, `~/.claude/PR_WATCH.md`.
 
 # C/C++

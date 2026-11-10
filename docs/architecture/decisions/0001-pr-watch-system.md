@@ -1,4 +1,4 @@
-# ADR 0001 — PR-watch system
+# Decision 0001 — PR-watch system
 
 **Status:** Accepted (2026-05-05). Scope expanded 2026-05-06 — added a
 default-branch CI tier (`broken_main`/`pending_main`) to the digest, a
@@ -7,6 +7,8 @@ fast in-session feedback, and a Claude rule (`post-push-ci-check.md`)
 for automatic post-push CI watching. Schedule tightened from every 2
 days to every 6 hours since CI failures are time-sensitive.
 
+**Current architecture:** [PR watch](../../../PR_WATCH.md).
+
 ## Context
 
 I open PRs upstream as a normal part of working on vendored deps and
@@ -14,7 +16,7 @@ side-contributions, then forget to check on them. Maintainer feedback
 sits unanswered for weeks, CI silently goes red, PRs go stale. The
 specific trigger: discovering 172 open PRs across GitHub when probing
 for an integration-branch workflow (see
-[`FORKED_DEPS_WORKFLOW.md`](../FORKED_DEPS_WORKFLOW.md)) — far more than
+[`FORKED_DEPS_WORKFLOW.md`](../../../FORKED_DEPS_WORKFLOW.md)) — far more than
 I'd estimated, with real maintainer comments awaiting replies on
 repos I genuinely still care about.
 
@@ -202,10 +204,10 @@ sequential pushes, etc.) that a flat shell wrapper couldn't.
 
 ## Links
 
-- [`~/.claude/PR_WATCH.md`](../PR_WATCH.md) — user-facing description and operational commands.
-- [`~/.claude/bin/pr-digest`](../bin/pr-digest) — data-layer script (PRs + default-branch CI).
-- [`~/.claude/hooks/ci-current-repo.sh`](../hooks/ci-current-repo.sh) — current-project CI SessionStart hook.
-- [`~/.claude/rules/post-push-ci-check.md`](../rules/post-push-ci-check.md) — Claude behaviour rule for post-push CI watching.
-- [`~/.claude/hooks/pr-watch-banner.sh`](../hooks/pr-watch-banner.sh) — SessionStart hook.
+- [`~/.claude/PR_WATCH.md`](../../../PR_WATCH.md) — user-facing description and operational commands.
+- [`~/.claude/bin/pr-digest`](../../../bin/pr-digest) — data-layer script (PRs + default-branch CI).
+- [`~/.claude/hooks/ci-current-repo.sh`](../../../hooks/ci-current-repo.sh) — current-project CI SessionStart hook.
+- [`~/.claude/rules/post-push-ci-check.md`](../../../rules/post-push-ci-check.md) — Claude behaviour rule for post-push CI watching.
+- [`~/.claude/hooks/pr-watch-banner.sh`](../../../hooks/pr-watch-banner.sh) — SessionStart hook.
 - [`~/Library/LaunchAgents/com.claude.pr-digest.plist`](file:///Users/roberttaylor/Library/LaunchAgents/com.claude.pr-digest.plist) — launchd schedule.
-- [`~/.claude/FORKED_DEPS_WORKFLOW.md`](../FORKED_DEPS_WORKFLOW.md) — the upstream workflow this complements.
+- [`~/.claude/FORKED_DEPS_WORKFLOW.md`](../../../FORKED_DEPS_WORKFLOW.md) — the upstream workflow this complements.

@@ -37,9 +37,10 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 Follow `~/.claude/rules/repo-scaffolding-check.md`. The repo you explore **may
 differ from the session root (`$CLAUDE_PROJECT_DIR`)**, and a subagent does NOT
 auto-load the `CLAUDE.md` of a non-root repo. Check for that repo's `CLAUDE.md` /
-`AGENTS.md`, its `docs/` and `docs/adr/`, and any architecture/convention docs —
+`AGENTS.md`, its `docs/` and decision records
+(`docs/architecture/decisions/`, or `docs/adr/` in older repos), and any architecture/convention docs —
 they often answer the exploration question directly and ground your findings in
-the repo's own vocabulary. Cite the docs/ADRs you relied on.
+the repo's own vocabulary. Cite the docs and decisions you relied on.
 
 ## Step 2: Fast Codebase Search
 

@@ -59,14 +59,15 @@ Follow `~/.claude/rules/repo-scaffolding-check.md`. Before implementing, identif
 which repo/dir you will actually edit — it **may differ from the session root
 (`$CLAUDE_PROJECT_DIR`)** — and read that repo's scaffolding: its root
 `CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md` / `README.md`, its `docs/` and
-`docs/adr/` (ADRs are the source of truth for *why*), and its build/test
+decision records
+(`docs/architecture/decisions/`, or `docs/adr/` in older repos; decisions are the source of truth for *why*), and its build/test
 conventions (justfile / Makefile / feature flags / required workflows).
 
 **A subagent does NOT auto-load the CLAUDE.md of a directory other than the
 session root**, so you must read it explicitly or you will work out-of-idiom.
 Mirror the closest existing component rather than inventing a pattern, follow
 any required workflow exactly (codegen, ABI-sync, golden-fixture steps), and
-**cite the scaffolding docs/ADRs you relied on in your report.**
+**cite the scaffolding docs and decisions you relied on in your report.**
 
 ## Step 2: TDD Workflow
 
@@ -278,4 +279,4 @@ When resuming (via `resume: "session-id"` in task prompt):
 7. **Checkpoint at phase boundaries** - Enable resume after clears
 8. **Validate before advancing** - Never skip validation step
 9. **Update checkpoints immediately** - Don't batch checkpoint updates
-10. **Read repo scaffolding first** - Before coding in a repo (especially one that isn't the session root), read its CLAUDE.md/AGENTS.md/docs/ADRs and follow its conventions — see `~/.claude/rules/repo-scaffolding-check.md`
+10. **Read repo scaffolding first** - Before coding in a repo (especially one that isn't the session root), read its CLAUDE.md/AGENTS.md/docs and decisions and follow its conventions — see `~/.claude/rules/repo-scaffolding-check.md`

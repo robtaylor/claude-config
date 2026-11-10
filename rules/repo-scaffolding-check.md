@@ -8,7 +8,7 @@ of a directory other than the session root. When an agent (kraken, spark,
 phoenix, architect, …) works in a repo that isn't the session's primary project
 — a sibling repo, a vendored dep, a cloned upstream — it gets none of that
 repo's guidance unless it reads it deliberately. Skipping this is how changes
-land out-of-idiom (wrong build target, wrong test pattern, ignored ADRs).
+land out-of-idiom (wrong build target, wrong test pattern, ignored decisions).
 
 ## When
 - At the start of any implementation/refactor task, as soon as you know which
@@ -19,8 +19,10 @@ land out-of-idiom (wrong build target, wrong test pattern, ignored ADRs).
 1. **Root guidance** in the target repo: `CLAUDE.md`, `AGENTS.md`,
    `.cursor/rules`/`.cursorrules`, `CONTRIBUTING.md`, `README.md` — plus any
    nested `CLAUDE.md` closer to the files you'll touch.
-2. **Architecture & decisions**: `docs/adr/` (ADRs are the source of truth for
-   *why*), other `docs/` design notes, and any mdBook (`book.toml` →
+2. **Architecture & decisions**: `docs/architecture/README.md` (the area map),
+   the area docs it links (what the code does now), and the decision records in
+   `docs/architecture/decisions/` (the source of truth for *why*; older repos
+   keep them in `docs/adr/`), other `docs/` design notes, and any mdBook (`book.toml` →
    `docs/SUMMARY.md`).
 3. **Conventions**: build/test invocation (justfile / Makefile / package
    scripts / feature flags), code style, and any required workflow — e.g. how to
@@ -32,5 +34,5 @@ land out-of-idiom (wrong build target, wrong test pattern, ignored ADRs).
   introducing a new pattern.
 - Follow any required workflow *exactly* (a `just` target, a codegen step, a
   struct-sync procedure, a golden-fixture generator).
-- In your final report, **cite which scaffolding docs/ADRs you relied on**, so
+- In your final report, **cite which scaffolding docs and decisions you relied on**, so
   the caller can confirm the change landed in-idiom.
