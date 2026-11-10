@@ -76,18 +76,9 @@ START
 | Impact | "affects", "changes", "slice", "dependencies" | slice/pdg |
 | Debug | "bug", "error", "investigate", "broken" | cfg + dfg + context |
 
-## Automatic Hook Integration
-
-The `tldr-read-enforcer` and `tldr-context-inject` hooks automatically:
-1. Detect intent from your messages
-2. Route to appropriate layers
-3. Inject context into tool calls
-
-You don't need to manually run these commands - the hooks do it for you.
-
 ## Manual Override
 
-If you need a specific layer the hooks didn't provide:
+To run a specific layer:
 
 ```bash
 # Force specific analysis

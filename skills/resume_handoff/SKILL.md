@@ -116,7 +116,7 @@ Then wait for the user's input.
 
 ### Step 3: Create Action Plan
 
-1. **Use TodoWrite to create task list**:
+1. **Create a task list**:
    - Convert action items from handoff into todos
    - Add any new tasks discovered during analysis
    - Prioritize based on dependencies and handoff guidance
@@ -130,9 +130,10 @@ Then wait for the user's input.
    Ready to begin with the first task: [task description]?
    ```
 
-### Step 4: Route to Specialist Agent
+### Step 4: Implement or Delegate
 
-**CRITICAL: Do NOT implement directly. Always spawn via Task tool.**
+Implement directly when the work is focused. Delegate when it is large, spans
+several repos, or splits into independent parallel tasks. When delegating:
 
 1. **Analyze task type and select specialist agent**:
 
@@ -197,7 +198,7 @@ Then wait for the user's input.
    - Build on discovered solutions
 
 4. **Track Continuity**:
-   - Use TodoWrite to maintain task continuity
+   - Keep a task list for multi-step work
    - Reference the handoff document in commits
    - Document any deviations from original plan
    - Consider creating a new handoff when done
@@ -252,7 +253,7 @@ I've analyzed the handoff from [date]. Here's the current situation...
 Shall I proceed with implementing the webhook validation fix, or would you like to adjust the approach?
 
 User: Yes, proceed with the webhook validation
-Assistant: This is a bugfix task, so I'll route to the `spark` agent.
+Assistant: This is a small, focused bugfix, but for illustration it is delegated to the `spark` agent.
 
 [Uses Task tool with subagent_type="spark" and prompt containing:
  - The webhook validation fix task
