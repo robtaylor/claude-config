@@ -1,7 +1,6 @@
 ---
 name: plan-agent
 description: Create implementation plans using research, best practices, and codebase analysis
-model: opus
 ---
 
 # Plan Agent

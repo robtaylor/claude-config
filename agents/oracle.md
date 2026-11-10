@@ -1,7 +1,6 @@
 ---
 name: oracle
 description: External research - web, docs, APIs with optional LLM
-model: opus
 tools: [Read, Bash, WebSearch]
 llm_service: optional
 ---

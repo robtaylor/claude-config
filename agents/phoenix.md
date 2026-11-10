@@ -1,7 +1,6 @@
 ---
 name: phoenix
 description: Refactoring planning AND migration planning
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: scribe
 description: Documentation, handoffs, session summaries, and ledger management
-model: sonnet
 tools: [Read, Write, Glob, Grep]
 ---
 

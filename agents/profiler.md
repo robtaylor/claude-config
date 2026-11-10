@@ -1,7 +1,6 @@
 ---
 name: profiler
 description: Performance profiling, race conditions, memory issues
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

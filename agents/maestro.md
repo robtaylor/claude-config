@@ -1,7 +1,6 @@
 ---
 name: maestro
 description: Multi-agent coordination for complex patterns
-model: opus
 tools: [Read, Bash, Grep, Glob, Task]
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: debug-agent
 description: Investigate issues using codebase exploration, logs, and code search
-model: opus
 ---
 
 # Debug Agent

@@ -1,7 +1,6 @@
 ---
 name: aegis
 description: Security vulnerability analysis and testing
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: review-agent
 description: Review implementation by comparing the plan (intent) against the git diff (changes) and verification results
-model: opus
 ---
 
 # Review Agent

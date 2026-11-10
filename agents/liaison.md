@@ -1,7 +1,6 @@
 ---
 name: liaison
 description: Integration and API review
-model: sonnet
 tools: [Read, Grep, Glob]
 ---
 

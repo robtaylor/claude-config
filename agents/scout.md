@@ -1,7 +1,6 @@
 ---
 name: scout
 description: Codebase exploration and pattern finding
-model: sonnet
 tools: [Read, Grep, Glob, Bash]
 ---
 

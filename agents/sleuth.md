@@ -1,7 +1,6 @@
 ---
 name: sleuth
 description: General bug investigation and root cause analysis
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

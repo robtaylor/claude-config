@@ -1,7 +1,6 @@
 ---
 name: plan-reviewer
 description: Reviews feature plans (from architect) and change plans (from phoenix)
-model: sonnet
 tools: [Read, Grep, Glob]
 ---
 

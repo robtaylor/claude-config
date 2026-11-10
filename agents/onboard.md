@@ -1,7 +1,6 @@
 ---
 name: onboard
 description: Analyze brownfield codebase and create initial continuity ledger
-model: sonnet
 ---
 
 # Onboard Agent

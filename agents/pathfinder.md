@@ -1,7 +1,6 @@
 ---
 name: pathfinder
 description: External repository research and analysis
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

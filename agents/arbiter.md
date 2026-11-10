@@ -1,7 +1,6 @@
 ---
 name: arbiter
 description: Unit and integration test execution and validation
-model: opus
 tools: [Bash, Read, Write, Glob, Grep]
 ---
 

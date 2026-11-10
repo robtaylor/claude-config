@@ -1,7 +1,6 @@
 ---
 name: surveyor
 description: Migration and upgrade review
-model: sonnet
 tools: [Read, Grep, Glob]
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: judge
 description: Refactoring and code transformation review
-model: sonnet
 tools: [Read, Grep, Glob]
 ---
 

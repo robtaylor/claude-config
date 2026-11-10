@@ -1,7 +1,6 @@
 ---
 name: architect
 description: Feature planning, design documentation, AND integration planning
-model: opus
 tools: [Read, Bash, Grep, Glob]
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: spark
 description: Lightweight fixes and quick tweaks
-model: sonnet
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 ---
 

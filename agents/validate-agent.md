@@ -1,7 +1,6 @@
 ---
 name: validate-agent
 description: Validate plan tech choices against current best practices
-model: haiku
 ---
 
 # Validate Agent

@@ -1,7 +1,6 @@
 ---
 name: critic
 description: Feature and implementation code review
-model: sonnet
 tools: [Read, Grep, Glob]
 ---
 

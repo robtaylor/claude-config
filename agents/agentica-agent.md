@@ -1,7 +1,6 @@
 ---
 name: agentica-agent
 description: Build Python agents using Agentica SDK - spawn agents, implement agentic functions, multi-agent orchestration
-model: sonnet
 tools: [Bash, Read, Write, Edit, Glob, Grep]
 ---
 
