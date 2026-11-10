@@ -164,15 +164,6 @@
         ]
       },
       {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/post_tool_use.sh"
-          }
-        ]
-      },
-      {
         "matcher": "Edit|Write",
         "hooks": [
           {
@@ -307,10 +298,6 @@
           {
             "type": "command",
             "command": "node $HOME/.claude/hooks/dist/session-end-cleanup.mjs"
-          },
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/session_end.sh"
           }
         ]
       },
@@ -329,10 +316,6 @@
           {
             "type": "command",
             "command": "bash $HOME/.claude/hooks/persist-project-dir.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/session_start.sh"
           },
           {
             "type": "command",
@@ -376,10 +359,6 @@
           {
             "type": "command",
             "command": "uv run $HOME/.claude/hooks/hook_launcher.py auto-handoff-stop"
-          },
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/stop_hook.sh"
           },
           {
             "type": "command",
@@ -427,10 +406,6 @@
             "type": "command",
             "command": "node $HOME/.claude/hooks/dist/impact-refactor.mjs",
             "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/user_prompt_submit.sh"
           }
         ]
       },

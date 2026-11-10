@@ -30,13 +30,12 @@
 !/skills/
 /skills/synced/
 
-# Plugins: only the declarative config and the local braintrust plugin
+# Plugins: only the declarative config
 !/plugins/
 /plugins/*
 !/plugins/config.json
 !/plugins/installed_plugins.json
 !/plugins/known_marketplaces.json
-!/plugins/braintrust-tracing/
 
 # Never commit, anywhere in the tree
 .DS_Store
