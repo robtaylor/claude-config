@@ -5,7 +5,7 @@
       "repo": "anthropics/claude-code"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-code-plugins",
-    "lastUpdated": "2026-11-04T13:41:43.570Z"
+    "lastUpdated": "2026-11-10T11:56:23.482Z"
   },
   "mhattingpete-claude-skills": {
     "source": {
@@ -21,7 +21,7 @@
       "repo": "anthropics/skills"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/anthropic-agent-skills",
-    "lastUpdated": "2026-11-04T13:41:43.571Z"
+    "lastUpdated": "2026-11-10T11:56:21.159Z"
   },
   "chipflow-context-daddy": {
     "source": {
@@ -45,7 +45,7 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "/Users/roberttaylor/.claude/plugins/marketplaces/claude-plugins-official",
-    "lastUpdated": "2026-11-04T13:41:42.428Z"
+    "lastUpdated": "2026-11-10T11:56:20.978Z"
   },
   "dating-skills": {
     "source": {

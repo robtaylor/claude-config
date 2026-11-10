@@ -34,11 +34,11 @@
     "skill-creator@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/skill-creator/fa4eb54397ee",
-        "version": "fa4eb54397ee",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/skill-creator/dceb15d50832",
+        "version": "dceb15d50832",
         "installedAt": "2026-03-21T01:00:44.580Z",
-        "lastUpdated": "2026-11-04T13:12:42.361Z",
-        "gitCommitSha": "fa4eb54397ee2faccb6940512a19c017cb1337f3"
+        "lastUpdated": "2026-11-10T11:56:23.537Z",
+        "gitCommitSha": "dceb15d50832e6adf380bedc26dde03d251324b9"
       }
     ],
     "pyright-lsp@claude-plugins-official": [

@@ -95,6 +95,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "fable",
   "hooks": {
     "Notification": [
       {
@@ -532,6 +533,11 @@
         "source": "directory",
         "path": "/Users/roberttaylor/Code/Claude/claude-dating-skills"
       }
+    }
+  },
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
     }
   },
   "remote": {
