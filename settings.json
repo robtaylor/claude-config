@@ -250,16 +250,6 @@
         ]
       },
       {
-        "matcher": "Read|Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/path-rules.mjs",
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "Read",
         "hooks": [
           {
@@ -483,10 +473,6 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/skill-activation-prompt.mjs"
-          },
           {
             "type": "command",
             "command": "node $HOME/.claude/hooks/dist/memory-awareness.mjs",
