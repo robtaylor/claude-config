@@ -154,15 +154,6 @@
         ]
       },
       {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/handoff-index.mjs"
-          }
-        ]
-      },
-      {
         "matcher": "Edit|MultiEdit|Write|Bash",
         "hooks": [
           {
@@ -220,25 +211,7 @@
         ]
       }
     ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/pre-compact-continuity.mjs"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/pre-tool-use-broadcast.mjs"
-          }
-        ]
-      },
       {
         "matcher": "Bash",
         "hooks": [
@@ -289,11 +262,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/file-claims.mjs",
-            "timeout": 5
-          },
-          {
-            "type": "command",
             "command": "node $HOME/.claude/hooks/dist/edit-context-inject.mjs",
             "timeout": 5
           },
@@ -342,10 +310,6 @@
           },
           {
             "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/session-outcome.mjs"
-          },
-          {
-            "type": "command",
             "command": "bash $HOME/.claude/plugins/braintrust-tracing/hooks/session_end.sh"
           }
         ]
@@ -372,11 +336,6 @@
           },
           {
             "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/session-register.mjs",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "uv run $HOME/.claude/hooks/hook_launcher.py session-symbol-index",
             "timeout": 5
           },
@@ -389,15 +348,6 @@
             "type": "command",
             "command": "bash $HOME/.claude/hooks/ci-current-repo.sh",
             "timeout": 8
-          }
-        ]
-      },
-      {
-        "matcher": "resume|compact|clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/session-start-continuity.mjs"
           }
         ]
       },
@@ -473,11 +423,6 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/memory-awareness.mjs",
-            "timeout": 10
-          },
           {
             "type": "command",
             "command": "node $HOME/.claude/hooks/dist/impact-refactor.mjs",
@@ -788,8 +733,6 @@
     "mcp__plugin_context-daddy_goals__*",
     "Edit(.claude/TOOLS.md)",
     "Write(.claude/TOOLS.md)",
-    "Edit(.claude/learnings.md)",
-    "Write(.claude/learnings.md)",
     "Edit(.claude/narrative.md)",
     "Write(.claude/narrative.md)",
     "Bash(fly:*)",

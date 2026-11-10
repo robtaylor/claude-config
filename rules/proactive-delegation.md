@@ -67,17 +67,6 @@ After completing a workflow, suggest the natural next step:
 | Fix | "Create /commit for the fix?" |
 | Research complete | "Create plan from findings?" |
 
-## Memory Check
-
-Before research tasks, check for prior work:
-
-```bash
-# Quick memory check
-(cd $CLAUDE_OPC_DIR && uv run python scripts/core/recall_learnings.py --query "<topic>" --k 3 --text-only)
-```
-
-If relevant memory found: "I researched this on [date] - reuse or refresh?"
-
 ## Don't Over-Delegate
 
 Keep in main context when:

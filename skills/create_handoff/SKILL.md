@@ -8,6 +8,14 @@ description: Create handoff document for transferring work to another session
 You are tasked with writing a handoff document to hand off your work to another agent in a new session. You will create a handoff document that is thorough, but also **concise**. The goal is to compact and summarize your context without losing any of the key details of what you're working on.
 
 
+## Project convention first
+
+If the project's `CLAUDE.md` defines its own handoff convention, follow it
+instead of the steps below. Projects using the docs discipline
+(<https://github.com/robtaylor/claude-project-discipline>) keep one markdown
+handoff per thread at `docs/handoffs/<topic>-handoff.md`, built from
+`docs/handoffs/_template.md`, and record any new decisions before writing it.
+
 ## Process
 ### 1. Filepath & Metadata
 Use the following information to understand how to create your document:
@@ -33,9 +41,7 @@ If no handoffs exist, use `general` as the folder name.
 
 ### 2. Write YAML handoff (~400 tokens vs ~2000 for markdown)
 
-**CRITICAL: Use EXACTLY this YAML format. Do NOT deviate or use alternative field names.**
-
-The `goal:` and `now:` fields are shown in the statusline - they MUST be named exactly this.
+Use this YAML format and these field names.
 
 ```yaml
 ---
@@ -78,57 +84,21 @@ files:
 ```
 
 **Field guide:**
-- `goal:` + `now:` - REQUIRED, shown in statusline
+- `goal:` + `now:` - REQUIRED
 - `done_this_session:` - What was accomplished with file references
 - `decisions:` - Important choices and rationale
 - `findings:` - Key learnings
 - `worked:` / `failed:` - What to repeat vs avoid
 - `next:` - Action items for next session
 
-**DO NOT use alternative field names like `session_goal`, `objective`, `focus`, `current`, etc.**
-**The statusline parser looks for EXACTLY `goal:` and `now:` - nothing else works.**
 ---
 
-### 3. Mark Session Outcome (REQUIRED)
+### 3. Confirm completion
 
-**IMPORTANT:** Before responding to the user, you MUST ask about the session outcome.
-
-Use the AskUserQuestion tool with these exact options:
+Respond to the user:
 
 ```
-Question: "How did this session go?"
-Options:
-  - SUCCEEDED: Task completed successfully
-  - PARTIAL_PLUS: Mostly done, minor issues remain
-  - PARTIAL_MINUS: Some progress, major issues remain
-  - FAILED: Task abandoned or blocked
-```
-
-After the user responds, index and mark the outcome:
-```bash
-# Mark the most recent handoff (works with PostgreSQL or SQLite)
-# Use git root to find project, then opc/scripts/core/
-PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || echo "${CLAUDE_PROJECT_DIR:-.}")
-
-# First, index the handoff into the database
-cd "$PROJECT_ROOT/opc" && uv run python scripts/core/artifact_index.py --file thoughts/shared/handoffs/{session_name}/{filename}.yaml
-
-# Then mark the outcome
-cd "$PROJECT_ROOT/opc" && uv run python scripts/core/artifact_mark.py --latest --outcome <USER_CHOICE>
-```
-
-**IMPORTANT:** Replace `{session_name}` and `{filename}` with the actual values from step 1.
-
-These commands auto-detect the database (PostgreSQL if configured, SQLite fallback).
-
-**Note:** If indexing fails, the marking step will show "Database marking was not available" - this is acceptable for the first handoff but indicates the indexing step was skipped.
-
-### 4. Confirm completion
-
-After marking the outcome, respond to the user:
-
-```
-Handoff created! Outcome marked as [OUTCOME].
+Handoff created: path/to/handoff.yaml
 
 Resume in a new session with:
 /resume_handoff path/to/handoff.yaml
