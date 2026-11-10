@@ -214,26 +214,6 @@
         ]
       },
       {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/tldr-read-enforcer.mjs",
-            "timeout": 20
-          }
-        ]
-      },
-      {
-        "matcher": "Grep",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node $HOME/.claude/hooks/dist/smart-search-router.mjs",
-            "timeout": 10
-          }
-        ]
-      },
-      {
         "matcher": "Task",
         "hooks": [
           {
