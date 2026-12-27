@@ -75,9 +75,6 @@ Lines in slice: {N}
 Key dependencies:
   - line X → line Y (data)
   - line A → line B (control)
-
----
-Total: ~{tokens} tokens (95% savings vs raw file)
 ```
 
 ## When to Use

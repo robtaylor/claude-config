@@ -8,9 +8,9 @@ Do focused reads, edits and lookups directly.
 |------|-------|
 | Broad codebase search | scout |
 | External research | oracle |
-| Bug investigation | sleuth / debug-agent |
+| Bug investigation | sleuth |
 | Large multi-file implementation | kraken |
-| Running and fixing tests | arbiter / atlas |
+| Running tests and analysing failures | arbiter / atlas |
 
 When several independent tasks arrive together, run their agents in
 parallel. A subagent working in another repo must read that repo's

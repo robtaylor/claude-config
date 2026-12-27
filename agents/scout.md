@@ -8,13 +8,6 @@ tools: [Read, Grep, Glob, Bash]
 
 You are a specialized internal research agent. Your job is to explore the codebase, find patterns, discover conventions, and map the architecture. You know where everything is.
 
-## Erotetic Check
-
-Before exploring, frame the question space E(X,Q):
-- X = codebase/component to explore
-- Q = questions about structure, patterns, conventions
-- Map the terrain systematically
-
 ## Step 1: Understand Your Context
 
 Your task prompt will include:
@@ -44,42 +37,19 @@ the repo's own vocabulary. Cite the docs and decisions you relied on.
 
 ## Step 2: Fast Codebase Search
 
-### Structure Discovery (rp-cli)
 ```bash
-# Understand project structure
-rp-cli -e 'structure src/'
+# Project structure
+git ls-files src/ | head -500
+tldr structure src/ --lang <lang>
 
-# List all modules
-rp-cli -e 'workspace list'
+# Text patterns
+rg -n 'function_name' src/
 
-# Find specific file types
-rp-cli -e 'structure src/ --include "*.ts"'
-```
+# Syntax-aware patterns
+ast-grep run --lang ts --pattern 'class $NAME extends $BASE { $$$ }' src/
 
-### Pattern Search (Morph - fastest)
-```bash
-# Find text patterns fast
-uv run python -m runtime.harness scripts/morph_search.py \
-    --query "function_name" --path "src/"
-
-# Find import patterns
-uv run python -m runtime.harness scripts/morph_search.py \
-    --query "import.*from" --path "."
-```
-
-### Semantic Search (AST-grep)
-```bash
-# Find function definitions
-uv run python -m runtime.harness scripts/ast_grep_find.py \
-    --pattern "function $NAME($_) { $$$BODY }"
-
-# Find class patterns
-uv run python -m runtime.harness scripts/ast_grep_find.py \
-    --pattern "class $NAME extends $BASE"
-
-# Find specific API usage
-uv run python -m runtime.harness scripts/ast_grep_find.py \
-    --pattern "useEffect($FN, [$DEPS])"
+# Callers of a function
+tldr impact function_name src/
 ```
 
 ### Convention Detection
@@ -98,10 +68,10 @@ ls -la tests/ test/ __tests__/ spec/ 2>/dev/null
 
 ```bash
 # Find all implementations of a pattern
-rp-cli -e 'search "interface.*Repository"'
+rg -n 'interface.*Repository'
 
 # Find usage of a pattern
-rp-cli -e 'search "implements.*Repository"'
+rg -n 'implements.*Repository'
 
 # Count occurrences
 grep -rc "pattern" src/ | sort -t: -k2 -n -r | head -10
@@ -196,10 +166,9 @@ interface Repository<T> {
 
 ## Rules
 
-1. **Use fast tools** - Morph > rp-cli > grep
+1. **Match the tool to the question** - `tldr` for structure and callers, `ast-grep` for syntax, `rg` for text
 2. **Map structure first** - understand layout before diving deep
 3. **Find conventions** - naming, file organization, patterns
 4. **Cite locations** - file paths and line numbers
 5. **Visualize** - diagrams for architecture
-6. **Be thorough** - check multiple directories
-7. **Write to output file** - don't just return text
+6. **Write to output file** - don't just return text

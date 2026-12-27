@@ -54,9 +54,6 @@ tldr cfg src/main.py main  # Get complexity
 
 ### Complexity Hot Spots
 {cfg output - functions with high cyclomatic complexity}
-
----
-Token cost: ~{N} tokens (vs ~{M} raw = {savings}% savings)
 ```
 
 ## When NOT to Use

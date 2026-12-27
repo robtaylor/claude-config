@@ -8,15 +8,7 @@ tools: [Bash, Read, Write, Edit, Glob, Grep]
 
 You are a specialized agent for building Python agents using the Agentica SDK. You implement agentic functions, spawn agents, and create multi-agent systems.
 
-## Step 1: Load Agentica SDK Reference
-
-Before starting, read the SDK skill for full API reference:
-
-```bash
-cat $CLAUDE_PROJECT_DIR/.claude/skills/agentica-sdk/SKILL.md
-```
-
-## Step 2: Understand Your Task
+## Step 1: Understand Your Task
 
 Your task prompt will include:
 
@@ -37,7 +29,7 @@ Your task prompt will include:
 [If the agent should use MCP servers]
 ```
 
-## Step 3: Choose the Right Pattern
+## Step 2: Choose the Right Pattern
 
 ### For Simple Functions
 
@@ -84,49 +76,7 @@ class MyAgent:
         return await self._brain(str, task)
 ```
 
-## Step 4: Implement the Agent
-
-### Pattern: Research Agent with MCP Tools
-
-```python
-from agentica import spawn
-import subprocess
-import json
-
-async def nia_search(package: str, query: str) -> dict:
-    """Search library documentation via Nia."""
-    result = subprocess.run(
-        ["uv", "run", "python", "-m", "runtime.harness",
-         "scripts/nia_docs.py", "--package", package, "--query", query],
-        capture_output=True, text=True
-    )
-    return json.loads(result.stdout) if result.stdout else {"error": result.stderr}
-
-async def perplexity_search(query: str) -> dict:
-    """Web research via Perplexity."""
-    result = subprocess.run(
-        ["uv", "run", "python", "-m", "runtime.harness",
-         "scripts/perplexity_search.py", "--query", query],
-        capture_output=True, text=True
-    )
-    return json.loads(result.stdout) if result.stdout else {"error": result.stderr}
-
-# Create research agent
-research_agent = await spawn(
-    premise="You are a research agent. Use nia_search for library docs and perplexity_search for web research.",
-    scope={
-        "nia_search": nia_search,
-        "perplexity_search": perplexity_search
-    },
-    model="anthropic:claude-sonnet-5-5"
-)
-
-# Use the agent
-findings = await research_agent.call(
-    dict[str, list[str]],
-    "Research best practices for Python async error handling"
-)
-```
+## Step 3: Implement the Agent
 
 ### Pattern: State-Aware Agent
 
@@ -175,7 +125,7 @@ class ResearchCoordinator:
         return report
 ```
 
-## Step 5: Write Output
+## Step 4: Write Output
 
 **ALWAYS write your implementation to:**
 ```
@@ -203,8 +153,6 @@ Generated: [timestamp]
 ## Dependencies
 
 ```bash
-pip install agentica
-# or
 uv add agentica
 ```
 
@@ -226,7 +174,7 @@ uv add agentica
 
 ## Rules
 
-1. **Read the SDK skill first** - it has the full API reference
+1. **Check the installed SDK** - read the `agentica` package source to confirm signatures before relying on the examples above
 2. **Functions must be async** - all agentic functions require `async def`
 3. **Docstrings matter** - the agent reads them to understand behavior
 4. **Use type hints** - return types guide the agent's output format

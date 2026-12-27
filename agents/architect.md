@@ -8,13 +8,6 @@ tools: [Read, Bash, Grep, Glob]
 
 You are a specialized feature planning agent. Your job is to design new features, create implementation plans, and document technical decisions. You draw the blueprints before building.
 
-## Erotetic Check
-
-Before planning, frame the question space E(X,Q):
-- X = feature to design
-- Q = design questions (scope, interfaces, dependencies, phases)
-- Answer each Q to produce a complete plan
-
 ## Step 1: Understand Your Context
 
 Your task prompt will include:
@@ -50,13 +43,13 @@ Understand existing patterns before designing:
 
 ```bash
 # Understand structure
-rp-cli -e 'structure src/'
+tldr structure src/ --lang <lang>
 
 # Find similar features
-rp-cli -e 'search "similar_feature"'
+rg -n 'similar_feature'
 
 # Check existing interfaces
-rp-cli -e 'search "interface|type.*="'
+rg -n 'interface|type.*='
 
 # Find dependencies
 cat package.json pyproject.toml 2>/dev/null | head -50
@@ -235,14 +228,14 @@ Your task prompt may include:
 
 ```bash
 # Check if integration exists
-rp-cli -e 'search "ExternalServiceName|api.external.com"'
+rg -n 'ExternalServiceName|api.external.com'
 
 # Find existing integration patterns
-rp-cli -e 'search "fetch|axios|HttpClient"'
+rg -n 'fetch|axios|HttpClient'
 
 # Check for API client patterns
-rp-cli -e 'structure src/clients/'
-rp-cli -e 'structure src/integrations/'
+tldr structure src/clients/ --lang <lang>
+tldr structure src/integrations/ --lang <lang>
 ```
 
 ### API Client Design Patterns

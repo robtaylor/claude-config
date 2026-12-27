@@ -5,7 +5,7 @@ description: Create handoff document for transferring work to another session
 
 # Create Handoff
 
-You are tasked with writing a handoff document to hand off your work to another agent in a new session. You will create a handoff document that is thorough, but also **concise**. The goal is to compact and summarize your context without losing any of the key details of what you're working on.
+You are tasked with writing a handoff document to hand off your work to another agent in a new session. Include what the next session needs to continue without rereading this conversation, and leave out what `git log` or the code already shows.
 
 
 ## Project convention first
@@ -52,8 +52,8 @@ status: complete|partial|blocked
 outcome: SUCCEEDED|PARTIAL_PLUS|PARTIAL_MINUS|FAILED
 ---
 
-goal: {What this session accomplished - shown in statusline}
-now: {What next session should do first - shown in statusline}
+goal: {What this session accomplished}
+now: {What next session should do first}
 test: {Command to verify this work, e.g., pytest tests/test_foo.py}
 
 done_this_session:
@@ -106,7 +106,6 @@ Read path/to/handoff.yaml, run its test command, then continue with `now`.
 ```
 
 ---
-##.  Additional Notes & Instructions
-- **more information, not less**. This is a guideline that defines the minimum of what a handoff should be. Always feel free to include more information if necessary.
-- **be thorough and precise**. include both top-level objectives, and lower-level details as necessary.
-- **avoid excessive code snippets**. While a brief snippet to describe some key change is important, avoid large code blocks or diffs; do not include one unless it's necessary (e.g. pertains to an error you're debugging). Prefer using `/path/to/file.ext:line` references that an agent can follow later when it's ready, e.g. `packages/dashboard/src/app/dashboard/page.tsx:12-24`
+## Notes
+- The fields above are the minimum; add detail where the next session would otherwise have to rediscover it.
+- Point to code with `path/to/file.ext:line` references. Include a snippet only when it is the thing being debugged.

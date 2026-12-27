@@ -13,6 +13,5 @@ instead of keeping the reference resident:
 | `tldr-overview` | Project-level structure and tree |
 | `tldr-code` | Full 5-layer analysis stack |
 | `tldr-deep` | Deep analysis of one function (CFG/DFG/slice) |
-| `tldr-stats` | Session token usage and TLDR savings |
 
 `tldr --help` and `tldr <command> --help` cover the rest.

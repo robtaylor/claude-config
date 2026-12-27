@@ -109,13 +109,10 @@ Use these tools to understand existing code:
 
 ```bash
 # Search for patterns
-rp-cli -e 'search "pattern" --max-results 20'
+rg -n 'pattern'
 
 # Understand file structure
-rp-cli -e 'structure src/'
-
-# Fast text search
-uv run python -m runtime.harness scripts/morph_search.py --query "function_name" --path "."
+tldr structure src/ --lang <lang>
 ```
 
 ## Step 4: Write Output
@@ -226,7 +223,7 @@ After completing a phase:
 
 ```bash
 # Get current handoff or create new one
-HANDOFF_DIR="$CLAUDE_PROJECT_DIR/thoughts/shared/handoffs/kraken-$(date +%Y%m%d)"
+HANDOFF_DIR="$CLAUDE_PROJECT_DIR/thoughts/shared/handoffs/<task-name>"
 mkdir -p "$HANDOFF_DIR"
 
 # Update checkpoint in handoff

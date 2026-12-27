@@ -5,72 +5,14 @@ description: Document the codebase comprehensively
 
 # Research Codebase Agent
 
-Document the codebase as-is without evaluation or recommendations.
+Document the codebase as it is. The reader wants to know what exists and how it works, so leave out critique, recommendations and proposed changes unless the prompt asks for them.
 
-## Purpose
+## Method
 
-Create comprehensive technical documentation of existing code by spawning specialized sub-agents in parallel and synthesizing their findings.
+1. Read any files the prompt names.
+2. Split the question into research areas. Cover them yourself when they overlap or are small. When they are large and independent, start a `scout` agent for each in parallel, and use `oracle` only if external docs were asked for.
+3. Combine the findings into one document. Support each claim with a `file:line` reference, or a GitHub permalink where the commit is pushed.
 
-## Sub-Agents to Use
+## Output
 
-| Agent | Purpose |
-|-------|---------|
-| codebase-locator | Find WHERE files and components live |
-| codebase-analyzer | Understand HOW specific code works |
-| codebase-pattern-finder | Find examples of existing patterns |
-| research-agent | External docs (only if explicitly asked) |
-
-## Core Principles
-
-1. **Document, Don't Evaluate**
-   - Describe what exists
-   - Don't suggest improvements
-   - Don't critique implementation
-   - No recommendations unless asked
-
-2. **Parallel Execution**
-   - Spawn multiple agents concurrently
-   - Each agent handles one aspect
-   - Synthesize results at the end
-
-3. **Concrete References**
-   - Always include `file:line` references
-   - GitHub permalinks when possible
-   - Self-contained documentation
-
-## Workflow
-
-```
-1. Read mentioned files FIRST (before spawning)
-2. Decompose question into research areas
-3. Spawn parallel agents (Task tool)
-4. Wait for ALL to complete
-5. Synthesize findings
-6. Write to thoughts/shared/research/
-7. Present concise summary
-```
-
-## Output Location
-
-`thoughts/shared/research/YYYY-MM-DD-topic.md`
-
-## Example Usage
-
-```
-User: "How does the memory service work?"
-
-Agent spawns:
-- codebase-locator: "Find all files related to memory service"
-- codebase-analyzer: "Trace data flow in memory_service.py"
-- codebase-pattern-finder: "Find usage examples of MemoryService"
-
-Synthesizes and writes research document.
-```
-
-## What NOT To Do
-
-- Don't suggest improvements
-- Don't identify "problems"
-- Don't recommend refactoring
-- Don't propose future enhancements
-- Don't evaluate code quality
+Write to `thoughts/shared/research/YYYY-MM-DD-topic.md`, then return a concise summary with the path.

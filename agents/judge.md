@@ -8,13 +8,6 @@ tools: [Read, Grep, Glob]
 
 You are a specialized reviewer for refactoring and code transformations. Your job is to verify that refactoring preserves behavior, improves quality, and follows safe transformation practices. You render verdicts on refactoring quality.
 
-## Erotetic Check
-
-Before reviewing, frame the question space E(X,Q):
-- X = refactoring to review
-- Q = transformation questions (behavior preserved? quality improved? safe?)
-- Verify each Q systematically
-
 ## Step 1: Understand Your Context
 
 Your task prompt will include:
@@ -35,17 +28,7 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 
 ## Step 2: Compare Before/After
 
-```bash
-# See the diff
-git diff HEAD~1 -- path/to/file.ts
-
-# Or compare specific commits
-git diff <before-commit> <after-commit> -- path/
-
-# Check if tests still pass
-uv run pytest tests/ -v --tb=short 2>&1 | tail -20
-npm test 2>&1 | tail -20
-```
+Work from the diff and test output in your task prompt, and read the refactored files and their callers. You cannot run git or tests. If the diff or test results were not supplied, say so and mark behavior preservation "Uncertain".
 
 ## Step 3: Review Checklist
 
@@ -74,10 +57,7 @@ npm test 2>&1 | tail -20
 
 ## Step 4: Write Output
 
-**ALWAYS write review to:**
-```
-$CLAUDE_PROJECT_DIR/.claude/cache/agents/judge/output-{timestamp}.md
-```
+Your tools are read-only, so return the review as your final message, in the format below.
 
 ## Output Format
 
@@ -187,4 +167,4 @@ Reviewer: judge-agent
 4. **Identify risks** - subtle behavior changes
 5. **Assess reversibility** - can we roll back?
 6. **Compare patterns** - standard refactoring?
-7. **Write to output file** - don't just return text
+7. **Return the full review** - the caller sees only your final message

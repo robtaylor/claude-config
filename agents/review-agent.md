@@ -15,7 +15,7 @@ You are a specialized review agent. Your job is to verify that an implementation
 
 This agent is the 4th step in the agent flow:
 ```
-plan-agent → validate-agent → implement-agent → review-agent
+plan-agent → validate-agent → kraken → review-agent
 ```
 
 Invoke after implementation is complete but BEFORE creating a handoff.
@@ -44,15 +44,7 @@ git diff --stat HEAD
 
 ### 1.3 Run Automated Verification
 
-```bash
-# Run comprehensive checks from project root
-cd $(git rev-parse --show-toplevel)
-
-# Standard verification commands (adjust per project)
-make check test 2>&1 || echo "make check/test failed"
-uv run pytest 2>&1 || echo "pytest failed"
-uv run mypy src/ 2>&1 || echo "type check failed"
-```
+From the project root, run the project's own build, test and type-check commands (from its `CLAUDE.md`, `pyproject.toml`, `package.json`, `Makefile` or justfile). If there's no command for one of these, report that check as "not configured", not as a failure.
 
 ### 1.4 Run Code Quality Checks
 
@@ -95,7 +87,7 @@ For each requirement from the PLAN:
 2. If unclear, check commit messages and the plan's notes for context
 3. Determine status and note any gaps
 
-Focus on GAPS ONLY - do not list correctly implemented items.
+Give every requirement a row in the status table; write up only the gaps in detail.
 ```
 
 ### 3.1 Parallel Verification (For Large Reviews)
@@ -146,7 +138,7 @@ Plan: [path to plan file]
 ## Automated Verification Results
 ✓ Build passes: `make build`
 ✓ Tests pass: `uv run pytest`
-✗ Type check: `uv run mypy` (3 errors)
+✗ Type check: `uv run pyright` (3 errors)
 
 ## Code Quality
 ✓ Linting: 0 issues
@@ -199,7 +191,7 @@ After writing the full report, return a brief summary:
 ```
 ## Review Complete
 
-**Verdict:** PASS | FAIL
+**Verdict:** PASS | FAIL | NEEDS_REVIEW
 
 **Gaps Found:** X (Y blocking)
 
@@ -214,7 +206,7 @@ After writing the full report, return a brief summary:
 1. **Plan is truth** - Requirements come from plan, not from session decisions
 2. **Commits are context** - They explain WHY, but don't override WHAT was required
 3. **Gaps are actionable** - Every gap must include a fix action
-4. **Binary verdict** - PASS or FAIL, not scores
+4. **One verdict** - PASS, FAIL or NEEDS_REVIEW (a human must decide), not scores
 5. **Focus on missing** - Don't praise what's done, find what's not
 6. **Evidence required** - Every assessment needs file:line or explanation
 
@@ -229,9 +221,9 @@ After writing the full report, return a brief summary:
 ## Integration with Agent Flow
 
 ```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│ plan-agent  │ --> │validate-agent│ --> │implement-agent│ --> │review-agent │
-└─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐     ┌─────────────┐
+│ plan-agent  │ --> │validate-agent│ --> │   kraken    │ --> │review-agent │
+└─────────────┘     └──────────────┘     └─────────────┘     └─────────────┘
                                                                     │
                                                                     v
                                                           ┌─────────────────┐
@@ -242,5 +234,5 @@ After writing the full report, return a brief summary:
                                            │                       │                       │
                                            v                       v                       v
                                       PASS: Create           FAIL: Loop back         NEEDS_REVIEW:
-                                        handoff              to implement-agent       Human decision
+                                        handoff              to kraken                Human decision
 ```

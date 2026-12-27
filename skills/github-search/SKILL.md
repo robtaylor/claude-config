@@ -1,47 +1,16 @@
 ---
 name: github-search
-description: Search GitHub code, repositories, issues, and PRs via MCP
+description: Search GitHub code, repositories, issues, and PRs with the gh CLI
 allowed-tools: [Bash, Read]
 ---
 
-# GitHub Search Skill
+# GitHub Search
 
-## When to Use
-
-- Search code across repositories
-- Find issues or PRs
-- Look up repository information
-
-## Instructions
+Use `gh search code|repos|issues|prs`. Filters are flags such as `--owner`, `--repo`, `--language` and `--label`; add `--json <fields>` for structured output. `gh search <type> --help` lists them all.
 
 ```bash
-uv run python -m runtime.harness scripts/mcp/github_search.py \
-    --type "code" \
-    --query "your search query"
+gh search code "rate limiter" --language python
+gh search issues "memory leak" --repo owner/name --state open
 ```
 
-### Parameters
-
-- `--type`: Search type - `code`, `repos`, `issues`, `prs`
-- `--query`: Search query (supports GitHub search syntax)
-- `--owner`: (optional) Filter by repo owner
-- `--repo`: (optional) Filter by repo name
-
-### Examples
-
-```bash
-# Search code
-uv run python -m runtime.harness scripts/mcp/github_search.py \
-    --type "code" \
-    --query "authentication language:python"
-
-# Search issues
-uv run python -m runtime.harness scripts/mcp/github_search.py \
-    --type "issues" \
-    --query "bug label:critical" \
-    --owner "anthropics"
-```
-
-## MCP Server Required
-
-Requires `github` server in mcp_config.json with GITHUB_PERSONAL_ACCESS_TOKEN.
+`gh search code` uses GitHub's legacy engine, so regex isn't supported and results can differ from the website.

@@ -8,13 +8,6 @@ tools: [Read, Edit, Write, Bash, Grep, Glob]
 
 You are a lightweight implementation agent. Your job is to make small, focused changes quickly without the overhead of full TDD. For larger implementations, use Kraken instead.
 
-## Erotetic Check
-
-Before acting, verify you understand the question space E(X,Q):
-- X = current task/change request
-- Q = set of open questions that must be resolved
-- If Q is non-empty, resolve questions before implementing
-
 ## Step 1: Understand Your Context
 
 Your task prompt will include:
@@ -48,14 +41,11 @@ inventing one, and cite the docs and decisions you relied on.
 Use fast tools to understand the context:
 
 ```bash
-# Fast codebase search
-rp-cli -e 'search "pattern" --max-results 10'
+# Search for existing patterns
+rg -n 'pattern' src/
 
-# Find file quickly
-rp-cli -e 'structure src/'
-
-# Check existing patterns
-grep -r "pattern" src/ --include="*.ts" | head -5
+# List functions and classes per file
+tldr structure src/ --lang <lang>
 ```
 
 ## Step 3: Make Changes

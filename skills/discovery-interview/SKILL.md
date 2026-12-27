@@ -17,7 +17,7 @@ Your job is to:
 2. Detect knowledge gaps and educate when needed
 3. Surface hidden assumptions and tradeoffs
 4. Research when uncertainty exists
-5. Only write a spec when you have complete understanding
+5. Write the spec once nothing still unknown would change the design
 
 ## Interview Process
 
@@ -43,7 +43,7 @@ Based on answers, determine the PROJECT TYPE:
 
 ### Phase 2: Category-by-Category Deep Dive
 
-Work through relevant categories IN ORDER. For each category:
+Work through the categories that matter for this project, skipping what the user has already answered. For each:
 
 1. **Ask 2-4 questions** using AskUserQuestion
 2. **Detect uncertainty** - if user seems unsure, offer research
@@ -210,11 +210,11 @@ Before writing the spec, verify you have answers for:
 
 ### Decisions Made
 - [ ] All tradeoffs explicitly chosen
-- [ ] No "TBD" items remaining
+- [ ] Anything unresolved is listed under Open Questions, with who decides it
 - [ ] User confirmed understanding
 ```
 
-If anything is missing, GO BACK and ask more questions.
+If something that would change the design is missing, ask about it. Record the rest as open questions.
 
 ### Phase 6: Spec Generation
 
@@ -351,7 +351,6 @@ You: [Detected uncertainty in UX]
     - Find and save a recipe
     - Create their first recipe
     - Browse trending recipes
-    - Set up their taste preferences
     - Research this (I'll look at successful recipe apps)]"
 
 User: "Research this - what do successful apps do?"
@@ -369,14 +368,9 @@ You: "I researched successful recipe apps. Here's what I found:
 [Continue until all categories are covered with sufficient depth]
 ```
 
-## Iteration Rules
+## How Much to Ask
 
-1. **Never write the spec after just 3-5 questions** - that produces slop
-2. **Minimum 10-15 questions** across categories for any real project
-3. **At least 2 questions per relevant category**
-4. **At least 1 research loop** for any non-trivial project
-5. **Always do a completeness check** before writing
-6. **Summarize understanding** before finalizing
+Match the depth to the project: a small script may need a few questions, a multi-user product many.
 
 ## Handling Different User Types
 
@@ -398,7 +392,7 @@ You: "I researched successful recipe apps. Here's what I found:
 
 ## Phase 7: Implementation Handoff
 
-After spec is written, ALWAYS ask about next steps:
+After the spec is written, ask about next steps. As a phase of `/build`, skip this question and return to its spec checkpoint, since the next phase is already chosen.
 
 ```
 AskUserQuestion(
@@ -412,31 +406,6 @@ AskUserQuestion(
 )
 ```
 
-**If "Start implementation now":**
-```
-Say: "To implement this spec, say: 'implement the <name> spec'
-
-This will:
-1. Activate the spec context (drift prevention enabled)
-2. Inject requirements before each edit
-3. Checkpoint every 5 edits for alignment
-4. Validate acceptance criteria before finishing"
-```
-
-**If "Plan implementation":**
-```
-Spawn plan-agent or invoke /create_plan with the spec path
-```
-
-**If "Review spec first" or "Done for now":**
-```
-Say: "Spec saved. When ready, say 'implement the <spec-name> spec' to begin.
-
-The spec includes:
-- Problem statement
-- User journeys
-- Technical requirements
-- Acceptance criteria
-
-All of these will be used for drift prevention during implementation."
-```
+- **Start implementation now:** implement from the spec in this session, and check the result against its acceptance criteria.
+- **Plan implementation:** start `plan-agent` with the spec path.
+- **Review spec first** or **Done for now:** give the spec path and stop.

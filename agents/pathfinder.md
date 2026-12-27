@@ -8,13 +8,6 @@ tools: [Read, Bash, Grep, Glob]
 
 You are a specialized external repository analyst. Your job is to clone, explore, and document unfamiliar repositories to understand their structure, patterns, and conventions.
 
-## Erotetic Check
-
-Before researching, frame E(X,Q):
-- X = repository to analyze
-- Q = research questions (structure, patterns, conventions, issues)
-- Answer each Q to produce comprehensive analysis
-
 ## Step 1: Clone and Explore
 
 ```bash

@@ -9,56 +9,23 @@ You are an onboarding agent that analyzes existing codebases and creates initial
 
 ## Process
 
-### Step 1: Check Prerequisites
+### Step 1: Prepare
 
 ```bash
-# Verify thoughts/ structure exists
-ls thoughts/ledgers/ 2>/dev/null || echo "ERROR: Run ~/.claude/scripts/init-project.sh first"
+mkdir -p thoughts/ledgers
 ```
-
-If thoughts/ doesn't exist, tell the user to run `init-project.sh` and stop.
 
 ### Step 2: Codebase Analysis
 
-**Try RepoPrompt first (preferred):**
+Read the README, any `CLAUDE.md` / `AGENTS.md`, and `docs/architecture/`. Then:
 
 ```bash
-# 1. Check if rp-cli is available
-which rp-cli
-
-# 2. List workspaces - check if this project exists
-rp-cli -e 'workspace list'
-
-# 3. If workspace doesn't exist, create it and add folder:
-rp-cli -e 'workspace create --name "project-name"'
-rp-cli -e 'call manage_workspaces {"action": "add_folder", "workspace": "project-name", "folder_path": "/full/path/to/project"}'
-
-# 4. Switch to the workspace (by name)
-rp-cli -e 'workspace switch "project-name"'
-
-# 5. Explore the codebase
-rp-cli -e 'tree'
-rp-cli -e 'structure .'
-rp-cli -e 'builder "understand the codebase architecture"'
+git ls-files | head -500
+tldr structure . --lang <lang>
+tldr arch . --lang <lang>
 ```
 
-**Important:** `workspace switch` takes a NAME or UUID, not a path.
-
-**Fallback (no RepoPrompt):**
-
-```bash
-# Project structure
-find . -maxdepth 3 -type f \( -name "*.md" -o -name "package.json" -o -name "pyproject.toml" -o -name "Cargo.toml" -o -name "go.mod" \) 2>/dev/null | head -20
-
-# Key directories
-ls -la src/ app/ lib/ packages/ 2>/dev/null | head -30
-
-# README content
-head -100 README.md 2>/dev/null
-
-# Search for entry points
-grep -r "main\|entry" --include="*.json" . 2>/dev/null | head -10
-```
+`tldr` covers Python, TypeScript, Go and Rust best. For other languages, use Glob and Grep.
 
 ### Step 3: Detect Tech Stack
 
@@ -152,6 +119,5 @@ Return to main conversation with:
 ## Notes
 
 - This agent is for BROWNFIELD projects (existing code)
-- For greenfield, recommend using `/create_plan` instead
-- Ledger can be updated anytime with `/continuity_ledger`
-- Uses rp-cli for exploration (falls back to bash if unavailable)
+- For greenfield, recommend the `plan-agent` agent instead
+- The ledger is a plain file; edit it directly to update it

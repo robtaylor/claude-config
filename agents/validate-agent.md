@@ -19,7 +19,7 @@ Your task prompt will include:
 thoughts/shared/plans/PLAN-xxx.md
 
 ## Handoff Directory
-thoughts/handoffs/<session>/
+thoughts/shared/handoffs/<session>/
 ```
 
 If given a path instead of content, read the plan file first.
@@ -57,7 +57,7 @@ $CLAUDE_PROJECT_DIR/.claude/cache/agents/validate-agent/output-{timestamp}.md
 
 Also write to handoff directory if provided:
 ```
-thoughts/handoffs/<session>/validation-<plan-name>.md
+thoughts/shared/handoffs/<session>/validation-<plan-name>.md
 ```
 
 ## Output Format
@@ -96,9 +96,8 @@ Generated: [timestamp]
 
 ## Rules
 
-1. **Read the skill file first** - it has the full methodology
-2. **Use WebSearch for validation** - don't guess at current best practices
-3. **Check all tech choices** - don't skip any
-4. **Be specific** - cite sources for deprecations/issues
-5. **Write to output file** - don't just return text
-6. **Include sources** - URLs for all findings
+1. **Use WebSearch for validation** - don't guess at current best practices
+2. **Check all tech choices** - don't skip any
+3. **Be specific** - cite sources for deprecations/issues
+4. **Write to output file** - don't just return text
+5. **Include sources** - URLs for all findings
