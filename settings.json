@@ -461,7 +461,8 @@
   "autoMode": {
     "allow": [
       "$defaults",
-      "Rewriting git history on a feature or pull-request branch (any branch other than main or master) is allowed without asking: git commit --amend, git rebase (including onto origin/main, and git rebase --continue/--skip after resolving conflicts), git cherry-pick, and git push --force-with-lease to that same branch. Never force-push to main or master, and never rewrite main or master history."
+      "Rewriting git history on a feature or pull-request branch (any branch other than main or master) is allowed without asking: git commit --amend, git rebase (including onto origin/main, and git rebase --continue/--skip after resolving conflicts), git cherry-pick, and git push --force-with-lease to that same branch. Never force-push to main or master, and never rewrite main or master history.",
+      "Destructive commands inside a git worktree that the agent created for its own task are allowed without asking, as are removing that worktree and deleting the branches the agent created, once nothing would be lost. Every path must stay inside that worktree. Never delete a .env file, and never delete, force-push or rewrite main or master."
     ]
   },
   "allow": [

@@ -15,8 +15,9 @@
 # - Sensitive env vars (PATH, LD_*, DYLD_*, etc.) are auto-approved if
 #   their values are project-local; checked against local allowlist if not.
 #
-# Design: the command is split into stages on |, ||, && and ; outside
-# quotes, backticks and parentheses, and each stage is checked on its own.
+# Design: the command is split into stages on |, ||, &&, &, ; and newlines
+# outside quotes, backticks and parentheses, and each stage is checked on its
+# own. Heredoc bodies are split too, so they usually get no decision.
 # The hook returns "allow" only when every stage matches. Otherwise it
 # exits 0 with no decision, so the normal permission flow (prompt or auto
 # mode) runs. A stage that contains $(...), backticks, <(...) or >(...) is
@@ -43,7 +44,9 @@ if [ -z "$CWD" ]; then
   CWD="$PWD"
 fi
 
-# Strip leading comment lines (# ...) and blank lines.
+# Strip leading comment lines (# ...) and blank lines. This ignores quotes,
+# so only the early exits use the result; the checks read RAW_COMMAND.
+RAW_COMMAND="$COMMAND"
 STRIPPED="$(echo "$COMMAND" | sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d')"
 COMMENTS_STRIPPED=false
 if [ "$STRIPPED" != "$COMMAND" ]; then
@@ -59,9 +62,9 @@ fi
 # The commands that rules/destructive-commands.md says to confirm, and
 # wrappers that run whatever they are given. The hook can't tell whether an
 # agent is in its own worktree, where the rule allows them, so it leaves that
-# to the normal permission flow. The whole text is scanned, quotes and later
-# lines included, because the stage check below reads only the first line of
-# a stage. A false match only means that the normal flow runs.
+# to the normal permission flow. The whole text is scanned, quotes included,
+# to catch commands passed as arguments. A false match only means that the
+# normal flow runs.
 
 START="(^|[[:space:];|&(){}\"'\`/\\\\])"  # what may precede a command name
 END="([[:space:];|&(){}\"'\`]|\$)"
@@ -81,7 +84,7 @@ NEVER_AUTO_ALLOW=(
 )
 
 # Join continued lines, so arguments stay with their command
-JOINED="${COMMAND//\\$'\n'/ }"
+JOINED="${RAW_COMMAND//\\$'\n'/ }"
 SCAN_ARGS=()
 for pattern in "${NEVER_AUTO_ALLOW[@]}"; do SCAN_ARGS+=(-e "$pattern"); done
 if grep -Eq "${SCAN_ARGS[@]}" <<< "$JOINED"; then
@@ -246,9 +249,14 @@ is_approved_binary() {
 
 # ── Core matching function ───────────────────────────────────────────
 
+trim() {  # result in REPLY, to avoid a subshell
+  REPLY="${1#"${1%%[![:space:]]*}"}"
+  REPLY="${REPLY%"${REPLY##*[![:space:]]}"}"
+}
+
 matches_allowed() {
-  local cmd="$1"
-  cmd="$(echo "$cmd" | sed 's/^[[:space:]]*//')"
+  local cmd
+  trim "$1"; cmd="$REPLY"
 
   # Strip leading env var assignments
   while [[ "$cmd" =~ ^([A-Za-z_][A-Za-z0-9_]*=) ]]; do
@@ -263,7 +271,7 @@ matches_allowed() {
       cmd="${BASH_REMATCH[1]}"
     elif [[ "$cmd" =~ ^[A-Za-z_][A-Za-z0-9_]*=\'[^\']*\'[[:space:]]+(.*) ]]; then
       cmd="${BASH_REMATCH[1]}"
-    elif [[ "$cmd" =~ ^[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+(.*) ]]; then
+    elif [[ "$cmd" =~ ^[A-Za-z_][A-Za-z0-9_]*=[^[:space:]\"\']*[[:space:]]+(.*) ]]; then
       cmd="${BASH_REMATCH[1]}"
     else
       break
@@ -272,7 +280,7 @@ matches_allowed() {
 
   # Check global allow list prefixes
   for prefix in "${ALLOWED_PREFIXES[@]}"; do
-    if [[ "$cmd" == "$prefix"* ]]; then
+    if [[ "$cmd" == "$prefix" || "$cmd" == "$prefix"[[:space:]]* ]]; then
       return 0
     fi
   done
@@ -313,11 +321,15 @@ if [[ "$COMMENTS_STRIPPED" == false && "$has_env_prefix" == false && "$has_proje
 fi
 
 # ── Quote-aware split into stages ─────────────────────────────────────
-# Splits on |, ||, &&, ; — but only outside single/double quotes,
-# backticks, and parentheses (subshells/$()).
+# Splits on |, ||, &&, &, ; and newlines — but only outside single/double
+# quotes, backticks, and parentheses (subshells/$()). The & in a redirection
+# such as 2>&1 or &> doesn't split. This is the only place that drops
+# comments and joins continued lines, because a pass that ignores quotes can
+# hide a command. If a quote or parenthesis is never closed, the split can't
+# be trusted, so an unmatchable stage is added.
 
 STAGE_SEP=$'\x1E'  # ASCII Record Separator
-split_output=$(printf '%s\n' "$COMMAND" | awk -v sep="$STAGE_SEP" -v sq="'" '
+split_output=$(printf '%s\n' "$RAW_COMMAND" | awk -v sep="$STAGE_SEP" -v sq="'" '
 { buf = buf (NR > 1 ? "\n" : "") $0 }
 END {
   in_sq = 0; in_dq = 0; paren = 0; bt = 0; stage = ""
@@ -325,22 +337,28 @@ END {
   for (i = 1; i <= n; i++) {
     c = substr(buf, i, 1)
     nc = (i < n) ? substr(buf, i+1, 1) : ""
+    pc = (i > 1) ? substr(buf, i-1, 1) : "\n"
     if (in_sq)    { stage = stage c; if (c == sq) in_sq = 0; continue }
-    if (in_dq)    { if (c == "\\") { stage = stage c nc; i++; continue }; stage = stage c; if (c == "\"") in_dq = 0; continue }
+    if (c == "\\") { stage = stage (nc == "\n" ? " " : c nc); i++; continue }
+    if (in_dq)    { stage = stage c; if (c == "\"") in_dq = 0; continue }
     if (bt)       { stage = stage c; if (c == "`") bt = 0; continue }
+    if (c == "#" && pc ~ /[ \t\n;|&(]/) {
+      while (i < n && substr(buf, i+1, 1) != "\n") i++
+      continue
+    }
     if (c == sq)  { in_sq = 1; stage = stage c; continue }
     if (c == "\"") { in_dq = 1; stage = stage c; continue }
     if (c == "`") { bt = 1; stage = stage c; continue }
     if (c == "(") { paren++; stage = stage c; continue }
     if (c == ")" && paren > 0) { paren--; stage = stage c; continue }
     if (paren > 0) { stage = stage c; continue }
-    if (c == "|" && nc == "|") { if (stage != "") printf "%s%s", stage, sep; stage = ""; i++; continue }
-    if (c == "|")              { if (stage != "") printf "%s%s", stage, sep; stage = ""; continue }
-    if (c == "&" && nc == "&") { if (stage != "") printf "%s%s", stage, sep; stage = ""; i++; continue }
-    if (c == ";")              { if (stage != "") printf "%s%s", stage, sep; stage = ""; continue }
+    if (c ~ /[|;\n]/ || (c == "&" && nc != ">" && pc !~ /[<>]/)) {
+      printf "%s%s", stage, sep; stage = ""; continue
+    }
     stage = stage c
   }
-  if (stage != "") printf "%s%s", stage, sep
+  printf "%s%s", stage, sep
+  if (in_sq || in_dq || bt || paren > 0) printf "<unclosed quote or parenthesis>%s", sep
 }')
 
 STAGES=()
@@ -355,13 +373,33 @@ all_match=true
 unmatched_stage=""
 
 for stage in "${STAGES[@]}"; do
-  # Extract first meaningful line, strip comments/blanks
-  first_line="$(echo "$stage" | sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' | head -1 | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
-  [ -z "$first_line" ] && continue
-
-  # Strip I/O redirections for matching
-  clean="$(echo "$first_line" | sed 's/[0-9]*>&[0-9]*//g' | sed 's/^[[:space:]]*//' | sed 's/[[:space:]]*$//')"
+  # Strip fd duplications such as 2>&1, and surrounding whitespace
+  clean="$stage"
+  if [[ "$clean" == *'>&'* ]]; then
+    clean="$(sed 's/[0-9]*>&[0-9]*//g' <<< "$clean")"
+  fi
+  trim "$clean"; clean="$REPLY"
   [ -z "$clean" ] && continue
+
+  # Command and process substitutions run commands this hook never sees,
+  # so a stage containing one is never auto-allowed. This comes first, so
+  # that none of the shortcuts below can skip it.
+  if [[ "$stage" == *'$('* || "$stage" == *'`'* || "$stage" == *'<('* || "$stage" == *'>('* ]]; then
+    all_match=false
+    unmatched_stage="$clean"
+    break
+  fi
+
+  # Strip shell keyword prefixes to check the actual command
+  if [[ "$clean" =~ ^$KEYWORD ]]; then
+    clean="${clean#"${BASH_REMATCH[0]}"}"
+  fi
+
+  # Shell syntax that runs nothing itself. Not "case": its first arm can be
+  # in the same stage.
+  case "${clean%% *}" in
+    do|then|else|for|select|done|fi|esac|\[|\[\[) continue ;;
+  esac
 
   # cd commands: always allowed, update effective CWD for subsequent stages
   if [[ "$clean" =~ ^cd[[:space:]]+(.*) || "$clean" == "cd" ]]; then
@@ -375,34 +413,6 @@ for stage in "${STAGES[@]}"; do
     fi
     CWD="$effective_cwd"
     continue
-  fi
-
-  # Shell construct keywords: always safe (loop/conditional headers & terminators)
-  first_word="${clean%% *}"
-  case "$first_word" in
-    for|while|until|if|case|select) continue ;;
-    done|fi|esac) continue ;;
-    \[|\[\[) continue ;;  # test/conditional builtins — no side effects
-  esac
-
-  # Strip shell keyword prefixes to check the actual command
-  case "$first_word" in
-    do|then|elif|else)
-      if [[ "$clean" == "$first_word" ]]; then
-        continue  # bare keyword, no command follows
-      fi
-      clean="${clean#* }"
-      clean="$(echo "$clean" | sed 's/^[[:space:]]*//')"
-      [ -z "$clean" ] && continue
-      ;;
-  esac
-
-  # Command and process substitutions run commands this hook never sees,
-  # so a stage containing one is never auto-allowed.
-  if [[ "$stage" == *'$('* || "$stage" == *'`'* || "$stage" == *'<('* || "$stage" == *'>('* ]]; then
-    all_match=false
-    unmatched_stage="$clean"
-    break
   fi
 
   if ! matches_allowed "$clean"; then

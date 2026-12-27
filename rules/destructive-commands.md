@@ -82,7 +82,8 @@ there. If there is work worth keeping, commit and push it first, or ask.
 
 This covers only what you created. Ask before touching a worktree or branch that
 was there before, or whose origin you can't tell. Never delete `main`/`master`.
-(User decision, 2026-12-27.)
+(User decision, 2026-12-27. `autoMode.allow` permits this too, but doesn't
+mention the stash limit.)
 
 ## Safe commands (no confirmation needed):
 - `git status`

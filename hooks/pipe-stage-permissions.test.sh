@@ -49,6 +49,30 @@ CASES
 check none $'ls | cat\nrm -rf y'
 check none $'cd x && git \\\n  reset --hard'
 
+# Every line and stage has to be on the allowlist
+check none $'ls | cat\n/opt/evil/run'
+check none $'ls | cat\nunlisted-tool --go'
+check none $'ls # it\'s here\n/opt/evil/run | cat'
+check none $'echo \\\' | cat\n/opt/evil/run'
+check none $'cat <<X | wc -l\nls it\'s\nX\n/opt/evil/run'
+check none $'ls | cat # note \\\n/opt/evil/run'
+check none $'ls | echo \\\\\n/opt/evil/run'
+check none $'ls | echo "a\n# "; /opt/evil/run; echo "\nb"'
+check none $'ls | echo "a\n# "; rm -rf y; echo "\nb"'
+check none $'X="a ls\n" /opt/evil/run | cat'
+check none 'X=a"b ls" /opt/evil/run | cat'
+check none 'ls | idle-tool'
+check none 'ls & /opt/evil/run && true'
+check none 'if /opt/evil/run; then ls; fi'
+check none 'while ! /opt/evil/run; do ls; done'
+check none 'case x in x) /opt/evil/run;; esac'
+
+# Substitutions are never approved, wherever they are
+check none 'cd $(/opt/evil/run) && ls'
+check none 'for f in $(/opt/evil/run); do ls; done'
+check none '[ -n "$(/opt/evil/run)" ] && ls'
+check none 'if [ `/opt/evil/run` ]; then ls; fi'
+
 # Ordinary compound commands are still approved
 while IFS= read -r c; do check allow "$c"; done <<'CASES'
 cd x && git status
@@ -62,6 +86,17 @@ cd x && gh run watch 1
 cat .env.example | wc -l
 /opt/homebrew/opt/llvm/bin/llvm-objdump x | head
 CASES
+check allow $'cd x\nls | head\ngit status'
+check allow $'for f in a b; do\n  echo "$f"  # it\'s fine\ndone'
+check allow $'if [ -f a ]; then\n  cat a\nfi'
+check allow $'git log \\\n  --oneline | head'
+check allow $'git log --grep="a\nb" | head'
+check allow 'if ! ls; then cat a; fi'
+check allow 'A=1 B="x y" make | tail'
+check allow $'# list\nls | head'
+check allow 'make 2>&1 | tee log'
+check allow 'make &> log; tail log'
+check allow 'make & wait; ls'
 
 [ "$failures" -eq 0 ] && echo "all checks passed"
 exit "$((failures > 0))"
