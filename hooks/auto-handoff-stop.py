@@ -62,7 +62,7 @@ def main():
     if pct >= CONTEXT_THRESHOLD:
         print(json.dumps({
             "decision": "block",
-            "reason": f"Context at {pct}%. Run: /create_handoff"
+            "reason": f"Context at {pct}%. Write a handoff now, following the project's convention."
         }))
     else:
         print('{}')

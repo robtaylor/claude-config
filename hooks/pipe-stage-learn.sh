@@ -1,6 +1,8 @@
 #!/bin/bash
 # pipe-stage-learn.sh — PostToolUse hook for Claude Code
 #
+# RETIRED: not registered in settings.json. See Decision 0003.
+#
 # Companion to pipe-stage-permissions.sh. When the PreToolUse hook passes
 # through an unrecognized command and the user approves it (tool executes
 # successfully), this hook captures the pattern into approved-patterns.json

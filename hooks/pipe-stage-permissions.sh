@@ -9,12 +9,11 @@
 # 4. Project binaries: `build_metal/lu_bench` isn't in global allow list
 #
 # Additional features:
-# - Maintains a local allowlist (approved-patterns.json) for binaries and
-#   env var assignments that aren't in the global settings.json.
+# - Reads a hand-edited local allowlist (approved-patterns.json, see
+#   Decision 0003) for binaries and env var assignments that aren't in the
+#   global settings.json.
 # - Sensitive env vars (PATH, LD_*, DYLD_*, etc.) are auto-approved if
 #   their values are project-local; checked against local allowlist if not.
-# - A companion PostToolUse hook (pipe-stage-learn.sh) auto-captures
-#   user approvals into the local allowlist.
 #
 # Design: the command is split into stages on |, ||, && and ; outside
 # quotes, backticks and parentheses, and each stage is checked on its own.
@@ -144,14 +143,14 @@ is_safe_sensitive_var() {
   local value
   value="$(get_var_value "$assignment")"
 
-  # Normalize: strip quotes from value so glob matching works against
-  # learned patterns (which are stored without quotes)
+  # Strip quotes from the value: patterns in approved-patterns.json are
+  # written without them
   local var_name="${assignment%%=*}"
   local normalized="${var_name}=${value}"
 
   # Shell variable references can't be verified
   if [[ "$value" == *'$'* ]]; then
-    # Still check approved patterns — user may have explicitly approved
+    # Still check the allowlist
     for pattern in "${APPROVED_ENV_VARS[@]}"; do
       # shellcheck disable=SC2254
       if [[ "$normalized" == $pattern ]]; then
@@ -392,18 +391,6 @@ fi
 
 # Log unmatched stage to stderr so user can see what needs adding
 echo "pipe-stage-permissions: unmatched stage: '$unmatched_stage' — add Bash(${unmatched_stage%% *}:*) to settings.json" >&2
-
-# Write pending approval info for the PostToolUse hook to pick up
-PENDING_DIR="$HOOK_DIR/.pending"
-mkdir -p "$PENDING_DIR"
-TOOL_USE_ID=$(echo "$INPUT" | jq -r '.tool_use_id // empty')
-if [ -n "$TOOL_USE_ID" ] && [ -n "$unmatched_stage" ]; then
-  jq -n \
-    --arg stage "$unmatched_stage" \
-    --arg cwd "$CWD" \
-    '{ stage: $stage, cwd: $cwd }' \
-    > "$PENDING_DIR/$TOOL_USE_ID.json" 2>/dev/null || true
-fi
 
 # Fall through to normal permission system
 exit 0

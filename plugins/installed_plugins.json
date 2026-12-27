@@ -18,7 +18,11 @@
         "version": "1.1.0",
         "installedAt": "2025-12-03T17:42:17.678Z",
         "lastUpdated": "2025-12-03T17:42:17.678Z",
-        "gitCommitSha": "80ac0f58a6b258e1b5d86945eae0fb474c452918"
+        "gitCommitSha": "80ac0f58a6b258e1b5d86945eae0fb474c452918",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./visual-documentation-plugin"
+        }
       }
     ],
     "apple-profiler@apple-profiler": [
@@ -28,17 +32,25 @@
         "version": "0.3.2",
         "installedAt": "2026-03-25T08:38:28.736Z",
         "lastUpdated": "2026-03-25T16:16:11.337Z",
-        "gitCommitSha": "471470d72f11ae8e576ba16a4009f5accb18ac69"
+        "gitCommitSha": "471470d72f11ae8e576ba16a4009f5accb18ac69",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
+        }
       }
     ],
     "skill-creator@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/skill-creator/dceb15d50832",
-        "version": "dceb15d50832",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/skill-creator/c9308d8f85c0",
+        "version": "c9308d8f85c0",
         "installedAt": "2026-03-21T01:00:44.580Z",
-        "lastUpdated": "2026-11-10T11:56:23.537Z",
-        "gitCommitSha": "dceb15d50832e6adf380bedc26dde03d251324b9"
+        "lastUpdated": "2026-12-19T20:44:04.907Z",
+        "gitCommitSha": "c9308d8f85c0000000008e3a56b6d03a2ffec3d1",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/skill-creator"
+        }
       }
     ],
     "pyright-lsp@claude-plugins-official": [
@@ -108,6 +120,20 @@
         "installedAt": "2026-10-18T21:05:58.142Z",
         "lastUpdated": "2026-10-18T21:05:58.142Z",
         "gitCommitSha": "ed3ed5c7dbcf880fe862ab468318ac287a2247ef"
+      }
+    ],
+    "unity@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "/Users/roberttaylor/.claude/plugins/cache/claude-plugins-official/unity/0.1.9-beta",
+        "version": "0.1.9-beta",
+        "installedAt": "2026-12-14T21:14:37.835Z",
+        "lastUpdated": "2026-12-14T21:14:37.835Z",
+        "gitCommitSha": "81b6079e465246dbca42987469e80b71c2cca9d2",
+        "entryDeclarations": {
+          "strict": true,
+          "sourceIsExternal": true
+        }
       }
     ]
   }

@@ -9,6 +9,10 @@ Before running ANY of these, ask the user:
 - `rmdir` (remove directories)
 - `unlink` (remove files)
 - `trash` (move to trash)
+- `find ... -delete` and other commands that delete as a side effect
+
+Exception: scratch files that you created in this session, under `/tmp/claude/`
+or the session scratchpad, can be deleted without asking. Check the path first.
 
 ### Example
 
@@ -27,7 +31,7 @@ RIGHT:
 ### Archive vs Delete
 
 When user says "archive X":
-- MOVE to archive folder (e.g., `mv X opc/archive/`)
+- MOVE to archive folder (e.g., `mv X archive/`)
 - Do NOT delete
 
 ---
@@ -35,12 +39,42 @@ When user says "archive X":
 ## Git Commands (ALWAYS ASK FIRST)
 
 ## Commands that require confirmation:
-- `git checkout` (can overwrite uncommitted changes)
+- `git checkout` / `git restore` / `git switch --discard-changes` (can overwrite uncommitted changes)
 - `git reset` (can lose commits)
 - `git clean` (deletes untracked files)
-- `git stash` (hides changes)
-- `git rebase` (rewrites history)
+- `git stash` (hides changes; `drop` and `clear` lose them)
+- `git rebase` (rewrites history) — except on a PR branch, see below
 - `git merge` (modifies branches)
+- `git branch -D`, `git worktree remove --force`, `git push --delete` (can lose work) — except your own, see below
+
+## Rewriting history on a PR branch (no confirmation needed)
+
+On a feature or pull-request branch (anything but `main`/`master`),
+rewriting history is always allowed: `git commit --amend`, `git rebase`
+(including onto `origin/main`), `git cherry-pick`, squashing fixups, and
+`git push --force-with-lease` to that same branch. Check the working tree is
+clean first. Never force-push or rewrite `main`/`master`. (User decision,
+2026-11-12; `~/.claude/settings.json` `autoMode.allow` says the same, and its
+deny list blocks force-pushes to main/master.)
+
+## Worktrees and branches you created (no confirmation needed)
+
+Agents may manage the full life of git worktrees and branches they created
+for their own task:
+
+- **Worktrees:** add, use and remove them. `git worktree remove --force` is
+  allowed when a plain remove refuses, as it does for a worktree with submodules.
+- **Branches:** create, switch to, rename and push them, and delete them locally
+  and on the remote once merged or abandoned (`git branch -D`,
+  `git push --delete`).
+
+Before a forced removal or a branch deletion, check that nothing would be lost:
+no uncommitted changes, submodules included, and no commits that exist only
+there. If there is work worth keeping, commit and push it first, or ask.
+
+This covers only what you created. Ask before touching a worktree or branch that
+was there before, or whose origin you can't tell. Never delete `main`/`master`.
+(User decision, 2026-12-27.)
 
 ## Safe commands (no confirmation needed):
 - `git status`
@@ -49,10 +83,10 @@ When user says "archive X":
 - `git branch` (list only)
 - `git show`
 - `git blame`
-- `git push`
+- `git push` (not a force-push, except as above)
 - `git commit`
 
-## Before any state-modifying git command:
+## Before any command that requires confirmation:
 
 1. Explain what the command will do
 2. Ask: "Should I run this?"

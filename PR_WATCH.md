@@ -26,8 +26,8 @@ needing your attention at session start.
     surfaces only on red/stuck. Tighter loop than the 6-hourly digest.
 
 - **After every successful `git push`**, Claude follows
-  `~/.claude/rules/post-push-ci-check.md` and watches CI in the
-  background, reporting on failure.
+  `~/.claude/rules/post-push-ci-check.md` to watch CI in
+  the background.
 
 ## Severity tiers (PRs)
 

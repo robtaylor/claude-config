@@ -40,6 +40,8 @@ Write all three in the same present tense and a reader can't tell *why we did it
 |---|---|---|
 | [0001](0001-pr-watch-system.md) | PR-watch system | Accepted (2026-05-05) |
 | [0002](0002-rely-on-built-in-agents-keep-only-critic-and-aegis.md) | Rely on built-in agents, keep only critic and aegis | Accepted (2026-12-27) |
+| [0003](0003-stop-learning-command-approvals.md) | Stop learning command approvals | Accepted (2026-12-27) |
+| [0004](0004-wait-for-pr-checks-by-event-not-polling.md) | Wait for PR checks by event, not polling | Accepted (2026-12-27) |
 
 ## Adding a new decision
 

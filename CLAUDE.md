@@ -14,14 +14,6 @@
 - **Read repo scaffolding first**: Before implementing in a repo, read its `CLAUDE.md`/`AGENTS.md`/`docs/` (especially `docs/architecture/` and its decision records, or `docs/adr/` in older repos) and follow its conventions. Applies to me AND to any agent I spawn — a subagent does NOT auto-load the `CLAUDE.md` of a repo that isn't the session root, so when delegating work in a sibling/vendored/cloned repo, ensure the agent reads that repo's scaffolding explicitly. See `~/.claude/rules/repo-scaffolding-check.md`.
 - **NEVER** delete a .env
 
-## Plan Mode
-When the plan file has content from a previous plan:
-1. Read existing content first
-2. Back it up with a timestamp suffix (e.g., `plan-name.backup-20260411-1430.md`)
-3. In the new plan, include a "Previous Plan (incomplete)" section summarizing unfinished items
-4. Incorporate relevant incomplete steps where appropriate
-5. Produce plans concisely — ask clarifying questions upfront rather than exploring the codebase repeatedly.
-
 ## Code Style
 - **TypeScript**: ES2022, Node16 modules, strict mode, camelCase
 - **Python**: PEP-8, 3.10+, ruff for lint, pyright for types, snake_case
@@ -86,18 +78,19 @@ When writing prose for project documents, follow `~/.claude/PROSE_STYLE.md`.
 
 ## GitHub
 - Use `gh` for all GitHub operations
-- PR checks: `gh pr checks` / `gh pr checks --watch`
-- Prefer `gh run watch` over polling `gh run list`/`view` (rate limits)
+- To wait for CI, use the commands in `~/.claude/rules/post-push-ci-check.md`, never a bare `--watch` or your own polling loop. Every session shares one API limit (5,000 requests an hour). If it is hit, wait for the reset time in `gh api rate_limit` rather than retrying.
 - Use `gh run rerun` instead of empty commits
 - Use `actionlint` (via brew) for workflow YAML
 - Custom zsh command `gh-look` watches the latest action run
 - Always rebase-merge PRs
 - Open upstream PRs *and* default-branch CI for every repo you've pushed to recently are tracked passively by `~/.claude/PR_WATCH.md` (launchd-driven digest every 6h + two SessionStart banners). Acute items appear at session start; full list in `~/.claude/state/pr-digest.md`.
-- After a successful `git push` to a repo with GitHub Actions, follow `~/.claude/rules/post-push-ci-check.md` — watch CI in background, report only on failure.
+- After a successful `git push` to a repo with GitHub Actions, follow `~/.claude/rules/post-push-ci-check.md`.
 
 # Project docs
 
 Projects follow the docs discipline in <https://github.com/robtaylor/claude-project-discipline> (local copy `~/Code/claude-project-discipline`): area docs in `docs/architecture/`, immutable decision records in `docs/architecture/decisions/`, plans in `docs/plans/`, one handoff per thread in `docs/handoffs/`. To adopt it in a repo, or migrate one from `docs/adr/`, follow that repo's `src/adopting.md` and use `docs/scripts/doctool.py`. A repo's own `CLAUDE.md` takes precedence.
+
+Asked for a handoff in a project with no convention of its own, write `docs/handoffs/<topic>-handoff.md` from `~/.claude/docs/handoffs/_template.md`.
 
 # ~/.claude conventions
 

@@ -91,11 +91,17 @@
       "Bash(systemctl daemon-reload*)",
       "Bash(exec < /dev/tcp/*)",
       "Bash(exec > /dev/tcp/*)",
-      "Bash(exec 3<>/dev/tcp/*)"
+      "Bash(exec 3<>/dev/tcp/*)",
+      "Bash(git push --force-with-lease origin main*)",
+      "Bash(git push --force-with-lease origin master*)",
+      "Bash(git push --force-with-lease=* origin main*)",
+      "Bash(git push --force-with-lease=* origin master*)",
+      "Bash(git push --force-with-lease origin HEAD:main*)",
+      "Bash(git push --force-with-lease origin HEAD:master*)"
     ],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -118,16 +124,6 @@
       }
     ],
     "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/pipe-stage-learn.sh",
-            "timeout": 5
-          }
-        ]
-      },
       {
         "matcher": "Edit|Write",
         "hooks": [
@@ -411,7 +407,8 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": false,
     "visual-documentation-skills@mhattingpete-claude-skills": false,
-    "dating-skills@dating-skills": true
+    "dating-skills@dating-skills": true,
+    "unity@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "dating-skills": {
@@ -423,7 +420,35 @@
   },
   "modelSettings": {
     "claude-fable-5-2": {
-      "effortLevel": "xhigh"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": "auto"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "remote": {
@@ -431,7 +456,14 @@
   },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
   "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Rewriting git history on a feature or pull-request branch (any branch other than main or master) is allowed without asking: git commit --amend, git rebase (including onto origin/main, and git rebase --continue/--skip after resolving conflicts), git cherry-pick, and git push --force-with-lease to that same branch. Never force-push to main or master, and never rewrite main or master history."
+    ]
+  },
   "allow": [
     "Read(/**)",
     "Edit(/**)",

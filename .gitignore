@@ -29,6 +29,7 @@
 
 !/skills/
 /skills/synced/
+/skills/.trash/
 
 # Plugins: only the declarative config
 !/plugins/
