@@ -13,19 +13,23 @@ If those conditions aren't met, do nothing (no CI to watch, or push didn't succe
 
 ## How to do it
 
-Sleep a few seconds to let GitHub register the new workflow run, then watch it in the background:
+Run this through `Bash` with `run_in_background: true`. The harness notifies you when it exits; report the result then.
 
 ```bash
-(sleep 10 && gh run watch --exit-status >/tmp/claude/gh-run-watch-$$.log 2>&1) &
+sleep 10; rc=0
+for id in $(gh run list --commit "$(git rev-parse HEAD)" --json databaseId --jq '.[].databaseId'); do
+  gh run watch "$id" --exit-status --interval 15 >/dev/null 2>&1 || rc=1
+  gh run view "$id" --json workflowName,conclusion,url --jq '"\(.conclusion) \(.workflowName) \(.url)"'
+done; exit $rc
 ```
 
-Better: kick off `gh run watch --exit-status` via `Bash` with `run_in_background: true`. The harness will notify you when it completes; report the result then. Don't poll, sleep, or block.
+It prints one line per run, which is all the report needs. Keep the run ID: without one, `gh run watch` prompts and fails in a non-interactive shell.
 
 ## Reporting
 
-- **Success** (`gh run watch` exits 0): one short line — "CI green: <workflow>". Don't elaborate.
-- **Failure** (`gh run watch` exits non-zero): name the failed workflow + a link to the run page. Ask whether to investigate; don't try to fix unless asked. If `gh run view --log-failed` would help diagnose, suggest it but don't run it unsolicited.
-- **No run found** (gh exits with "no in-progress runs"): silent. The push may not have triggered anything; that's the user's intent and not a problem.
+- **Success** (the command exits 0): one short line — "CI green: <workflow>". Don't elaborate.
+- **Failure** (the command exits non-zero): name the failed workflow + a link to the run page. Ask whether to investigate; don't try to fix unless asked. If `gh run view --log-failed` would help diagnose, suggest it but don't run it unsolicited.
+- **No run found** (`gh run list` returns no IDs): silent. The push may not have triggered anything; that's the user's intent and not a problem.
 
 ## Skip when
 
