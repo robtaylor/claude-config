@@ -21,8 +21,9 @@
 # exits 0 with no decision, so the normal permission flow (prompt or auto
 # mode) runs. A stage that contains $(...), backticks, <(...) or >(...) is
 # never auto-allowed, because the substituted command is not checked.
-# Prefer this staged approach to a single regex over the whole command,
-# which breaks on nesting and quoting.
+# Commands in NEVER_AUTO_ALLOW are never auto-allowed either (Decision 0005).
+# To approve commands, prefer this staged approach to a single regex over
+# the whole command, which breaks on nesting and quoting.
 
 set -eo pipefail
 
@@ -52,6 +53,39 @@ COMMAND="$STRIPPED"
 
 if [ -z "$COMMAND" ]; then
   exit 0  # nothing left after stripping comments
+fi
+
+# ── Commands that are never auto-allowed ──────────────────────────────
+# The commands that rules/destructive-commands.md says to confirm, and
+# wrappers that run whatever they are given. The hook can't tell whether an
+# agent is in its own worktree, where the rule allows them, so it leaves that
+# to the normal permission flow. The whole text is scanned, quotes and later
+# lines included, because the stage check below reads only the first line of
+# a stage. A false match only means that the normal flow runs.
+
+START="(^|[[:space:];|&(){}\"'\`/\\\\])"  # what may precede a command name
+END="([[:space:];|&(){}\"'\`]|\$)"
+ARGS="[[:space:]]([^;|&]*[[:space:]])?"  # any arguments in between
+KEYWORD="((do|then|else|elif|if|while|until|!)[[:space:]]+)*"
+ASSIGN="([A-Za-z_][A-Za-z0-9_]*=(\"[^\"]*\"|'[^']*'|[^[:space:]]*)[[:space:]]+)*"
+
+NEVER_AUTO_ALLOW=(
+  "${START}(rm|rmdir|unlink|trash)${END}"
+  "${START}find${ARGS}-(delete|exec|execdir|ok|okdir)${END}"
+  "${START}git${ARGS}(checkout|restore|reset|clean|stash|rebase|merge)${END}"
+  "${START}git${ARGS}switch${ARGS}(-[a-zA-Z]*[fC][a-zA-Z]*|--force|--force-create|--discard-changes)${END}"
+  "${START}git${ARGS}branch${ARGS}(-[a-zA-Z]*[DMCf][a-zA-Z]*|--force)${END}"
+  "${START}git${ARGS}worktree${ARGS}remove${ARGS}(-f+|--force)${END}"
+  "${START}git${ARGS}push${ARGS}(-[a-zA-Z]*[fd][a-zA-Z]*|--force[^[:space:]]*|--delete|--mirror|--prune|[+:][^[:space:]]+)${END}"
+  "(^|[;|&({])[[:space:]]*${KEYWORD}${ASSIGN}(xargs|env|time|timeout|watch|tmux|screen)${END}"
+)
+
+# Join continued lines, so arguments stay with their command
+JOINED="${COMMAND//\\$'\n'/ }"
+SCAN_ARGS=()
+for pattern in "${NEVER_AUTO_ALLOW[@]}"; do SCAN_ARGS+=(-e "$pattern"); done
+if grep -Eq "${SCAN_ARGS[@]}" <<< "$JOINED"; then
+  exit 0  # no decision: the normal permission flow runs
 fi
 
 # ── Load allow lists ──────────────────────────────────────────────────

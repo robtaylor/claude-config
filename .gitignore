@@ -25,7 +25,6 @@
 !/hooks/
 /hooks/node_modules/
 /hooks/dist/
-/hooks/.pending/
 
 !/skills/
 /skills/synced/

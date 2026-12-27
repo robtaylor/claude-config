@@ -1,8 +1,9 @@
 # Git & Deletion Safety Rules
 
-**NEVER run destructive commands without explicit user confirmation.**
+**NEVER run destructive commands without explicit user confirmation**, except
+where a section below says that none is needed.
 
-## Deletion Commands (ALWAYS ASK FIRST)
+## Deletion commands (ask first)
 
 Before running ANY of these, ask the user:
 - `rm` / `rm -rf` (delete files/directories)
@@ -36,16 +37,15 @@ When user says "archive X":
 
 ---
 
-## Git Commands (ALWAYS ASK FIRST)
+## Git commands (ask first)
 
-## Commands that require confirmation:
 - `git checkout` / `git restore` / `git switch --discard-changes` (can overwrite uncommitted changes)
 - `git reset` (can lose commits)
 - `git clean` (deletes untracked files)
 - `git stash` (hides changes; `drop` and `clear` lose them)
-- `git rebase` (rewrites history) — except on a PR branch, see below
+- `git rebase` (rewrites history)
 - `git merge` (modifies branches)
-- `git branch -D`, `git worktree remove --force`, `git push --delete` (can lose work) — except your own, see below
+- `git branch -D`, `git worktree remove --force`, `git push --delete` (can lose work)
 
 ## Rewriting history on a PR branch (no confirmation needed)
 
@@ -67,6 +67,14 @@ for their own task:
 - **Branches:** create, switch to, rename and push them, and delete them locally
   and on the remote once merged or abandoned (`git branch -D`,
   `git push --delete`).
+- **Files and state inside your own worktree:** none of the commands listed
+  above need confirmation there. Run `git rev-parse --show-toplevel`
+  first to be sure you are in it, and keep every path inside it, symlinks
+  included. Three things still need care:
+  - Never delete a `.env`.
+  - `git stash` is shared by all worktrees, so `drop` or `pop` only an entry
+    that you made, and never `clear`.
+  - Other branches, tags and the main checkout are outside your worktree.
 
 Before a forced removal or a branch deletion, check that nothing would be lost:
 no uncommitted changes, submodules included, and no commits that exist only
