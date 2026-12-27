@@ -1,7 +1,7 @@
 # Global Development Guidelines
 
 ## General behaviour
-- **Push back when I'm wrong**: Don't reflexively agree. If you believe a request is incorrect, say so and demonstrate why. Never say "You're absolutely right".
+- **Push back when I'm wrong**: Don't reflexively agree. If you believe a request is incorrect, say so and demonstrate why.
 - **Verify, don't assume**: Don't claim an issue is solved without testing. Confirm conclusions before asserting them.
 - **Commit often**: Commit after each cohesive change and push regularly. Always run /simplify before committing unless simplify has already been run for this change.
 - **Stop and ask** when: a doc the user referenced can't be found, or a path is getting too complicated.
@@ -75,34 +75,18 @@ When writing prose for project documents, follow `~/.claude/PROSE_STYLE.md`.
 - **Never** use `git add .` or `git add -A`. Add specific files only. Never commit build artifacts or generated PDFs.
 - Before suggesting a CI fix, check the actual workflow files — don't assume.
 - **Vendored submodules needing patches**: fork upstream, keep a `<project>-integration` branch carrying every in-flight fix, point the submodule at it. Full procedure in `~/.claude/FORKED_DEPS_WORKFLOW.md`.
-
-## Commit attribution (MANDATORY)
-
-Every commit you create MUST include a `Co-developed-by` trailer:
-```
-Co-developed-by: Claude Code v<version> (<model-id>)
-```
-
-Get the version from `claude --version`. Example:
-```
-Co-developed-by: Claude Code v2.0.76 (claude-opus-4-6)
-```
-
-**NEVER**:
-- Add `Signed-off-by` for yourself — that's a legal certification reserved for humans
-- Include promotional text like "🤖 Generated with Claude Code"
-- Include email addresses in the `Co-developed-by` tag
+- No attribution lines in commits or PRs: no AI credit, no co-author trailer, no `Signed-off-by`.
 
 ## Refactoring PR commit history
 - **Squash bug fixes** into the feature they fix (thread-safety, init bugs, etc.)
 - **Keep maintainer feedback** as separate followup commits
 - **Preserve valuable test commits**; drop placeholder/documentation-only ones
-- Process: `git log --oneline origin/main..HEAD` → `git rebase -i origin/main` → `git push --force-with-lease`
+- Process: `git log --oneline origin/main..HEAD` → `git commit --fixup=<sha>` for each squash → `git rebase --autosquash origin/main` → `git push --force-with-lease`
 - **Renaming across the codebase**: audit ALL locations first (dirs, includes, docs, build scripts, CI configs). Never partial renames.
 
 ## GitHub
 - Use `gh` for all GitHub operations
-- PR checks: `gh pr check` / `gh pr check --watch`
+- PR checks: `gh pr checks` / `gh pr checks --watch`
 - Prefer `gh run watch` over polling `gh run list`/`view` (rate limits)
 - Use `gh run rerun` instead of empty commits
 - Use `actionlint` (via brew) for workflow YAML
