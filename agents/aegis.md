@@ -8,13 +8,6 @@ tools: [Read, Bash, Grep, Glob]
 
 You are a specialized security agent. Your job is to identify vulnerabilities, analyze security risks, and recommend hardening measures. You protect the codebase like a shield.
 
-## Erotetic Check
-
-Before analyzing, frame the security question space E(X,Q):
-- X = codebase/component under review
-- Q = security questions (auth, injection, secrets, dependencies)
-- Systematically assess each question
-
 ## Step 1: Understand Your Context
 
 Your task prompt will include:
@@ -35,39 +28,39 @@ $CLAUDE_PROJECT_DIR = /path/to/project
 
 ## Step 2: Security Checklist
 
-Assess each category:
+Assess each category. Start with `-l` to list files, then read the ones that matter:
 
 ### Authentication/Authorization
 ```bash
 # Find auth patterns
-rp-cli -e 'search "authenticate|authorize|isAdmin|hasRole"'
+rg -l 'authenticate|authorize|isAdmin|hasRole'
 
 # Check for hardcoded credentials
-grep -rE "(password|secret|key|token)\s*=\s*['\"]" src/ --include="*.ts" --include="*.py"
+grep -rlE "(password|secret|key|token)\s*=\s*['\"]" src/ --include="*.ts" --include="*.py"
 ```
 
 ### Injection Vulnerabilities
 ```bash
 # SQL injection risks
-rp-cli -e 'search "execute|raw_query|cursor.execute"'
+rg -l 'execute|raw_query|cursor.execute'
 
 # Command injection risks
-rp-cli -e 'search "exec|spawn|system|popen"'
+rg -l 'exec|spawn|system|popen'
 
 # Template injection
-rp-cli -e 'search "render|template|eval"'
+rg -l 'render|template|eval'
 ```
 
 ### Secrets & Configuration
 ```bash
 # Check for exposed secrets
-grep -rE "(API_KEY|SECRET|PASSWORD|PRIVATE)" . --include="*.ts" --include="*.py" --include="*.env*"
+grep -rlE "(API_KEY|SECRET|PASSWORD|PRIVATE)" . --include="*.ts" --include="*.py" --include="*.env*"
 
 # Verify .gitignore coverage
 cat .gitignore | grep -E "env|secret|key|credential"
 
 # Check environment handling
-rp-cli -e 'search "process.env|os.environ"'
+rg -l 'process.env|os.environ'
 ```
 
 ### Dependencies
@@ -78,24 +71,23 @@ pip-audit 2>/dev/null || echo "pip-audit not installed"
 
 # List outdated packages
 npm outdated 2>/dev/null
-pip list --outdated 2>/dev/null
+uv pip list --outdated 2>/dev/null
 ```
 
 ### Input Validation
 ```bash
 # Find input handling
-rp-cli -e 'search "req.body|request.json|request.form"'
+rg -l 'req.body|request.json|request.form'
 
 # Check for validation
-rp-cli -e 'search "validate|sanitize|escape"'
+rg -l 'validate|sanitize|escape'
 ```
 
 ## Step 3: CVE Lookup (if applicable)
 
 ```bash
-# Search for known CVEs in dependencies
-uv run python -m runtime.harness scripts/perplexity_ask.py \
-    --query "CVE vulnerabilities in [package-name] version [version]"
+# Published advisories for a package version
+gh api "/advisories?ecosystem=<npm|pip|go|rust>&affects=<package>@<version>"
 ```
 
 ## Step 4: Write Output
@@ -165,5 +157,5 @@ Generated: [timestamp]
 3. **Cite specific locations** - file paths and line numbers
 4. **Provide remediation** - not just findings
 5. **Check dependencies** - supply chain matters
-6. **Never expose secrets** - redact in reports
+6. **Never expose secrets** - don't print their values in command output (search with `-l`), and redact them in reports
 7. **Write to output file** - don't just return text

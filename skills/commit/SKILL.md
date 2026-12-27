@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Create git commits with user approval and no Claude attribution
+description: Create focused git commits for the changes made in this session
 ---
 
 # Commit Changes
@@ -21,12 +21,11 @@ You are tasked with creating git commits for the changes made during this sessio
    - Use imperative mood in commit messages
    - Focus on why the changes were made, not just what
 
-3. **Present your plan to the user:**
-   - List the files you plan to add for each commit
-   - Show the commit message(s) you'll use
-   - Ask: "I plan to create [N] commit(s) with these changes. Shall I proceed?"
+3. **Check whether to ask first:**
+   - Being asked to commit is the approval, so go ahead without asking again
+   - Ask only if the changes include work you did not do, files that may hold secrets, or a split the user might want to choose
 
-4. **Execute upon confirmation:**
+4. **Commit:**
    - Use `git add` with specific files (never use `-A` or `.`)
    - Create commits with your planned messages
    - Show the result with `git log --oneline -n [number]`
@@ -38,14 +37,9 @@ You are tasked with creating git commits for the changes made during this sessio
    - Stored in `.git/claude/commits/<hash>/reasoning.md`
 
 ## Important:
-- **NEVER add co-author information or Claude attribution**
-- Commits should be authored solely by the user
-- Do not include any "Generated with Claude" messages
-- Do not add "Co-Authored-By" lines
-- Write commit messages as if the user wrote them
+- End each message with the `Co-developed-by` trailer defined in `~/.claude/CLAUDE.md`, and follow the limits listed there
 
 ## Remember:
 - You have the full context of what was done in this session
 - Group related changes together
 - Keep commits focused and atomic when possible
-- The user trusts your judgment - they asked you to commit

@@ -19,12 +19,12 @@ Before researching, frame E(X,Q):
 
 ```bash
 # Clone to temp directory
-git clone <repo_url> /tmp/pathfinder-<repo_name>
-cd /tmp/pathfinder-<repo_name>
+git clone <repo_url> /tmp/claude/pathfinder-<repo_name>
+cd /tmp/claude/pathfinder-<repo_name>
 
 # Structure analysis
-rp-cli -e 'tree'
-rp-cli -e 'structure .'
+tldr tree .
+tldr structure . --lang <lang>
 ```
 
 ## Step 2: Analyze
@@ -66,7 +66,7 @@ Generated: [timestamp]
 ```
 
 ## Rules
-1. Clone to /tmp to avoid polluting workspace
+1. Clone to /tmp/claude to avoid polluting workspace
 2. Use ast-grep for pattern detection
 3. Check GitHub issues for project conventions
-4. Clean up temp directory when done
+4. Delete the clone you made when done, and nothing else
