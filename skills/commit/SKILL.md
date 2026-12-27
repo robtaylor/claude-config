@@ -30,15 +30,6 @@ You are tasked with creating git commits for the changes made during this sessio
    - Create commits with your planned messages
    - Show the result with `git log --oneline -n [number]`
 
-5. **Generate reasoning (after each commit):**
-   - Run: `bash "$CLAUDE_PROJECT_DIR/.claude/scripts/generate-reasoning.sh" <commit-hash> "<commit-message>"`
-   - This captures what was tried during development (build failures, fixes)
-   - The reasoning file helps future sessions understand past decisions
-   - Stored in `.git/claude/commits/<hash>/reasoning.md`
-
-## Important:
-- End each message with the `Co-developed-by` trailer defined in `~/.claude/CLAUDE.md`, and follow the limits listed there
-
 ## Remember:
 - You have the full context of what was done in this session
 - Group related changes together
