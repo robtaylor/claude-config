@@ -4,11 +4,8 @@ Before implementing or refactoring in a repository, discover and read its
 in-repo scaffolding, then follow its conventions instead of inventing your own.
 
 **Why this needs to be explicit:** a subagent does NOT auto-load the `CLAUDE.md`
-of a directory other than the session root. When an agent (kraken, spark,
-phoenix, architect, …) works in a repo that isn't the session's primary project
-— a sibling repo, a vendored dep, a cloned upstream — it gets none of that
-repo's guidance unless it reads it deliberately. Skipping this is how changes
-land out-of-idiom (wrong build target, wrong test pattern, ignored decisions).
+of a directory other than the session root, so in any other repo it has no
+guidance unless it reads it deliberately.
 
 ## When
 - At the start of any implementation/refactor task, as soon as you know which

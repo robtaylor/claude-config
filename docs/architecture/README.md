@@ -7,5 +7,6 @@ If you're an agent or a new reader, start here: this page maps every area to its
 | Area | Reference | Decisions behind it |
 |---|---|---|
 | PR and CI watch | [PR_WATCH.md](../../PR_WATCH.md) | [0001](decisions/0001-pr-watch-system.md) |
+| Delegation to subagents | [proactive-delegation.md](../../rules/proactive-delegation.md) | [0002](decisions/0002-rely-on-built-in-agents-keep-only-critic-and-aegis.md) |
 
 Topic guides that aren't areas of this setup (`C_CPP_DEBUGGING.md`, `GPU_PROFILING.md`, `FORKED_DEPS_WORKFLOW.md`, `PROSE_STYLE.md`) stay at the top level.

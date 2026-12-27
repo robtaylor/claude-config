@@ -143,7 +143,7 @@ AskUserQuestion(
 ```
 
 **If user wants research:**
-1. Spawn an oracle agent or use WebSearch/WebFetch
+1. Use WebSearch/WebFetch, or an agent if the research is broad
 2. Gather relevant information
 3. Summarize findings in plain language
 4. Return with INFORMED follow-up questions
@@ -392,7 +392,7 @@ Match the depth to the project: a small script may need a few questions, a multi
 
 ## Phase 7: Implementation Handoff
 
-After the spec is written, ask about next steps. As a phase of `/build`, skip this question and return to its spec checkpoint, since the next phase is already chosen.
+After the spec is written, ask about next steps.
 
 ```
 AskUserQuestion(
@@ -407,5 +407,5 @@ AskUserQuestion(
 ```
 
 - **Start implementation now:** implement from the spec in this session, and check the result against its acceptance criteria.
-- **Plan implementation:** start `plan-agent` with the spec path.
+- **Plan implementation:** write a plan from the spec, where the project keeps its plans.
 - **Review spec first** or **Done for now:** give the spec path and stop.
