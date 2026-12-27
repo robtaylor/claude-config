@@ -1,8 +1,8 @@
 # Decision 0003 — Stop learning command approvals
 
-**Status:** Accepted (2026-12-27).
+**Status:** Superseded by Decision 0006 (2026-12-27).
 
-**Current architecture:** the header of [`pipe-stage-permissions.sh`](../../../hooks/pipe-stage-permissions.sh).
+**Current architecture:** `permissions` and `autoMode` in [`settings.json`](../../../../settings.json).
 
 **TL;DR.** In the context of auto-approving shell commands, facing an allowlist that had widened itself to system directories, we chose to stop learning approvals and keep a short hand-edited list, accepting more permission checks.
 

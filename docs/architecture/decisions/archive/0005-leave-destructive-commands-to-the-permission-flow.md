@@ -1,8 +1,8 @@
 # Decision 0005 — Leave destructive commands to the permission flow
 
-**Status:** Accepted (2026-12-27).
+**Status:** Superseded by Decision 0006 (2026-12-27).
 
-**Current architecture:** `NEVER_AUTO_ALLOW` in [`pipe-stage-permissions.sh`](../../../hooks/pipe-stage-permissions.sh).
+**Current architecture:** `permissions` and `autoMode` in [`settings.json`](../../../../settings.json).
 
 **TL;DR.** In the context of auto-approving shell commands, facing broad allowlist entries that covered destructive commands too, we chose to scan for those commands first and make no decision on them, accepting some needless permission checks.
 

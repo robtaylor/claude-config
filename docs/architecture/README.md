@@ -7,7 +7,7 @@ If you're an agent or a new reader, start here: this page maps every area to its
 | Area | Reference | Decisions behind it |
 |---|---|---|
 | PR and CI watch | [PR_WATCH.md](../../PR_WATCH.md) | [0001](decisions/0001-pr-watch-system.md), [0004](decisions/0004-wait-for-pr-checks-by-event-not-polling.md) |
-| Command approval | [pipe-stage-permissions.sh](../../hooks/pipe-stage-permissions.sh) | [0003](decisions/0003-stop-learning-command-approvals.md), [0005](decisions/0005-leave-destructive-commands-to-the-permission-flow.md) |
+| Command approval | `permissions` and `autoMode` in [settings.json](../../settings.json), [destructive-commands.md](../../rules/destructive-commands.md) | [0006](decisions/0006-remove-the-command-approval-hook.md) |
 | Delegation to subagents | [proactive-delegation.md](../../rules/proactive-delegation.md) | [0002](decisions/0002-rely-on-built-in-agents-keep-only-critic-and-aegis.md) |
 
 Topic guides that aren't areas of this setup (`C_CPP_DEBUGGING.md`, `GPU_PROFILING.md`, `FORKED_DEPS_WORKFLOW.md`, `PROSE_STYLE.md`) stay at the top level.
