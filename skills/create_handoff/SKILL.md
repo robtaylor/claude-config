@@ -15,6 +15,7 @@ instead of the steps below. Projects using the docs discipline
 (<https://github.com/robtaylor/claude-project-discipline>) keep one markdown
 handoff per thread at `docs/handoffs/<topic>-handoff.md`, built from
 `docs/handoffs/_template.md`, and record any new decisions before writing it.
+`/resume_handoff <topic>` picks those up; it doesn't read the YAML format below.
 
 ## Process
 ### 1. Filepath & Metadata
@@ -100,8 +101,8 @@ Respond to the user:
 ```
 Handoff created: path/to/handoff.yaml
 
-Resume in a new session with:
-/resume_handoff path/to/handoff.yaml
+To resume, start a new session and say:
+Read path/to/handoff.yaml, run its test command, then continue with `now`.
 ```
 
 ---

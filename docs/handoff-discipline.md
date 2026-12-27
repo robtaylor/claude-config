@@ -104,6 +104,6 @@ See `docs/handoffs/_template.md` for the skeleton, or copy from <https://github.
 
 ## Tooling
 
-The `create_handoff` and `resume_handoff` skills (from various Claude Code orchestration toolkits) generate and consume handoffs. They're optional; the discipline above is the load-bearing artefact. A handoff written by hand following the template is just as valid.
+In Claude Code, the optional `resume_handoff` skill does the session-start steps: run `/resume_handoff <topic>`. Reading the handoff by hand works just as well.
 
-If you use one of those skills, expect them to default to YAML format under `thoughts/shared/handoffs/` with database indexing. **That doesn't apply to this project.** Override it: produce markdown at `docs/handoffs/<topic>-handoff.md` and skip the database step. The skill activation is informational; the project's convention takes precedence. (The CLAUDE.md snippet from the upstream discipline includes this override.)
+`create_handoff` skills from other toolkits may default to another format and location. This project's convention takes precedence: markdown at `docs/handoffs/<topic>-handoff.md`, with no database step.
