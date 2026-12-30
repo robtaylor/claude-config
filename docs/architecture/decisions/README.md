@@ -44,6 +44,7 @@ Write all three in the same present tense and a reader can't tell *why we did it
 | [0004](0004-wait-for-pr-checks-by-event-not-polling.md) | Wait for PR checks by event, not polling | Accepted (2026-12-27) |
 | [0005](archive/0005-leave-destructive-commands-to-the-permission-flow.md) | Leave destructive commands to the permission flow | Superseded by Decision 0006 (2026-12-27) |
 | [0006](0006-remove-the-command-approval-hook.md) | Remove the command approval hook | Accepted (2026-12-27) |
+| [0007](0007-write-a-handoff-before-compaction-and-reread-it-after.md) | Write a handoff before compaction and reread it after | Accepted (2026-12-30) |
 
 ## Adding a new decision
 

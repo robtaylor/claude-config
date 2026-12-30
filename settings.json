@@ -193,6 +193,15 @@
         "hooks": [
           {
             "type": "command",
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
             "command": "/Users/roberttaylor/.config/iterm2/cc-status"
           }
         ]
@@ -311,6 +320,16 @@
         ]
       },
       {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
@@ -324,7 +343,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run $HOME/.claude/hooks/hook_launcher.py auto-handoff-stop"
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
           },
           {
             "type": "command",
