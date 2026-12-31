@@ -8,7 +8,7 @@ When a session nears auto-compaction, a hook asks Claude to write a handoff. Aft
 
 Hooks don't receive current context usage, but the status line does. [`scripts/status.py`](../../scripts/status.py) works out how many tokens are left in the auto-compact window and saves the count to `/tmp/claude/context-left-<session>` on each refresh.
 
-Auto-compaction triggers about 33K tokens before that window is full (`COMPACTION_RESERVE`). The hook asks for a handoff 30K tokens before that (`HANDOFF_HEADROOM`), which is about 337K tokens with the default 400K window.
+Auto-compaction triggers about 33K tokens before that window is full (`COMPACTION_RESERVE`). The hook asks for a handoff 50K tokens before that (`HANDOFF_HEADROOM`), which is about 317K tokens with the default 400K window. The saved count lags by a response and leaves out the newest tool results, so part of the headroom can already be gone.
 
 ## The hook
 
@@ -16,7 +16,7 @@ Auto-compaction triggers about 33K tokens before that window is full (`COMPACTIO
 
 | Event | What it does |
 |---|---|
-| `PostToolUse` | Within the headroom, adds the request next to the tool result, so long turns are covered. Also records the path of any `*handoff.md` written with a file tool |
+| `PostToolUse` | Within the headroom, adds the request next to the tool result, so long turns are covered. Also records the path of any handoff written with a file tool: a file ending in `handoff.md`, or one directly in a `handoffs/` directory |
 | `Stop` | Within the headroom, blocks the stop with the same request |
 | `SessionStart`, matcher `compact` | Names the session's handoffs and tells Claude to reread the one for its thread, check the summary against the repo, and search the transcript for anything missing |
 

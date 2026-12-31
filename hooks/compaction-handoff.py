@@ -26,8 +26,10 @@ COMPACTION_RESERVE = 33_000
 # Points to the user's own instructions. Without that, Claude can take the messages
 # for text injected by a tool result.
 SOURCE = "[compaction-handoff hook, see ~/.claude/rules/compaction-handoff.md]\n"
-# Room to reach a safe point and write the handoff.
-HANDOFF_HEADROOM = 30_000
+# Room to reach a safe point and write the handoff. The saved count lags by a
+# response and leaves out the newest tool results, so part of this can already
+# be gone.
+HANDOFF_HEADROOM = 50_000
 
 
 def tokens_to_compaction(session_id: str) -> int | None:
@@ -54,8 +56,10 @@ def claim_request(marker: Path) -> bool:
 
 
 def record_handoff(record: Path, tool_input: dict) -> None:
-    path = tool_input.get("file_path", "")
-    if path.endswith("handoff.md"):
+    path = Path(tool_input.get("file_path", ""))
+    if path.name.startswith("_"):  # a template
+        return
+    if path.name.endswith("handoff.md") or path.parent.name == "handoffs":
         with record.open("a") as file:
             file.write(f"{path}\n")
 
