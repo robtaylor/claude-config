@@ -2,7 +2,6 @@
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { spawnSync } from 'child_process';
-import { tmpdir } from 'os';
 
 // Import shared resource reader (Phase 4 module)
 import { readResourceState, ResourceState } from './shared/resource-reader.js';
@@ -487,39 +486,6 @@ async function main() {
             }
 
             console.log(output);
-        }
-
-        // Check context % from statusLine temp file and add tiered warnings
-        // Use hook input session_id first, then env vars as fallback
-        // CLAUDE_PPID kept for backwards compatibility with bash wrapper
-        const rawSessionId = data.session_id || process.env.CLAUDE_SESSION_ID || process.env.CLAUDE_PPID || 'default';
-        const sessionId = rawSessionId.slice(0, 8);  // Match status.py truncation
-        const contextFile = join(tmpdir(), `claude-context-pct-${sessionId}.txt`);
-        if (existsSync(contextFile)) {
-            try {
-                const pct = parseInt(readFileSync(contextFile, 'utf-8').trim(), 10);
-                let contextWarning = '';
-
-                if (pct >= 90) {
-                    contextWarning = '\n' +
-                        '='.repeat(50) + '\n' +
-                        '  CONTEXT CRITICAL: ' + pct + '%\n' +
-                        '  Run /create_handoff NOW before auto-compact!\n' +
-                        '='.repeat(50) + '\n';
-                } else if (pct >= 80) {
-                    contextWarning = '\n' +
-                        'CONTEXT WARNING: ' + pct + '%\n' +
-                        'Recommend: /create_handoff then /clear soon\n';
-                } else if (pct >= 70) {
-                    contextWarning = '\nContext at ' + pct + '%. Consider handoff when you reach a stopping point.\n';
-                }
-
-                if (contextWarning) {
-                    console.log(contextWarning);
-                }
-            } catch {
-                // Ignore read errors
-            }
         }
 
         // Check resource limits and add advisory warnings
